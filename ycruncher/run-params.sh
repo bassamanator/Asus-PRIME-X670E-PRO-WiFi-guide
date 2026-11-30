@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
+# This files name: `run-params.sh`
 # Re-run the selected stress tests with the same settings every time.
+# Usually run via `./ycruncher/run-params.sh FFTv4`
 set -euo pipefail
 
 cd -- "$(dirname -- "$0")"
