@@ -1,32 +1,39 @@
 #!/usr/bin/env bash
 # core-cycle-menu.sh
-# Cycles y-cruncher's Component Stress Tester through one logical core at a
+# Cycles y-cruncher's Component Stress Tester through one physical core at a
 # time, using y-cruncher's own "Logical Cores" menu (the command line has no
 # option for this). The script types the menu choices into y-cruncher's stdin.
 # Place it next to run-params.sh (inside the ycruncher/ folder).
 #
 # Usage:   ./ycruncher/core-cycle-menu.sh <minutes-per-core> <test-name> [test-name ...]
-# Example: ./ycruncher/core-cycle-menu.sh 15 VT3
-#          CORES="2 3" LOOPS=1 ./ycruncher/core-cycle-menu.sh 30 VT3 FFTv4
+# Example: ./ycruncher/core-cycle-menu.sh 30 VT3
+#          BOTH_THREADS=1 KEEP_YLOGS=0 LOOPS=4 ./ycruncher/core-cycle-menu.sh 30 VT3
+#          CORES="2 3" ./ycruncher/core-cycle-menu.sh 30 VT3
 #
 # Test names (same as run-params.sh): BKT BBP SFTv4 SNT SVT FFTv4 N63 VT3
 #
 # Env vars:
-#   CORES      logical CPUs to test, one at a time. Default: the first logical
-#              CPU of every physical core (detected with lscpu), so the SMT
-#              sibling stays idle.
-#   LOOPS      full passes over all cores, 0 = forever (default: 0)
-#   MEM_BYTES  stress-test memory in bytes (default: 18379987200, as in run-params.sh)
-#   DURATION   seconds per test (default: 180, as in run-params.sh)
-#   KEY_DELAY  seconds between typed menu inputs (default: 0.5)
-#   DRY_RUN    1 = only print the keystrokes that would be typed, then exit
+#   BOTH_THREADS  0 = load one thread per core, SMT sibling idle (default)
+#                 1 = load both SMT threads of each core at once
+#   KEEP_YLOGS    1 = keep one y-cruncher log per core run (default)
+#                 0 = keep only the master log; each y-cruncher log is parsed,
+#                     then deleted (its last lines are copied into the master
+#                     log if a run fails)
+#   CORES         logical CPUs to test. Default: one CPU per physical core
+#                 (detected with lscpu). With BOTH_THREADS=1 each listed CPU is
+#                 expanded to all threads of its core, duplicates are skipped.
+#   LOOPS         full passes over all cores, 0 = forever (default: 0)
+#   MEM_BYTES     stress-test memory in bytes (default: 18379987200)
+#   DURATION      seconds per test (default: 180)
+#   KEY_DELAY     seconds between typed menu inputs (default: 0.5)
+#   DRY_RUN       1 = only print the keystrokes that would be typed, then exit
 
 set -uo pipefail
 cd -- "$(dirname -- "$0")"
 trap '' PIPE
 
 usage() {
-  sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//' >&2
+  awk 'NR>1 && /^#/ { sub(/^# ?/, ""); print; next } NR>1 { exit }' "$0" >&2
   exit 1
 }
 
@@ -61,6 +68,8 @@ for name in "$@"; do
   fi
 done
 
+BOTH_THREADS=${BOTH_THREADS:-0}
+KEEP_YLOGS=${KEEP_YLOGS:-1}
 MEM_BYTES=${MEM_BYTES:-18379987200}
 DURATION=${DURATION:-180}
 KEY_DELAY=${KEY_DELAY:-0.5}
@@ -74,34 +83,77 @@ if [[ "$LIMIT_SECS" -lt "$DURATION" ]]; then
   exit 1
 fi
 
-# ---- cores: first logical CPU of each physical core unless CORES is set
+# ---- topology: which logical CPUs share a physical core
+declare -A CORE_OF
+while IFS=, read -r cpu core; do
+  CORE_OF["$cpu"]=$core
+done < <(lscpu -p=CPU,CORE | grep -v '^#')
+
+siblings_of() {
+  local cpu=$1 c out=()
+  for c in "${!CORE_OF[@]}"; do
+    [[ "${CORE_OF[$c]}" == "${CORE_OF[$cpu]}" ]] && out+=("$c")
+  done
+  printf '%s\n' "${out[@]}" | sort -n | xargs
+}
+
 if [[ -n "${CORES:-}" ]]; then
   read -r -a CORE_LIST <<<"$CORES"
 else
-  mapfile -t CORE_LIST < <(lscpu -p=CPU,CORE | grep -v '^#' |
-    sort -t, -k2,2n -k1,1n | awk -F, '!seen[$2]++ {print $1}')
+  CORE_LIST=()
+  declare -A seen_core
+  for cpu in $(printf '%s\n' "${!CORE_OF[@]}" | sort -n); do
+    c=${CORE_OF[$cpu]}
+    if [[ -z "${seen_core[$c]:-}" ]]; then
+      seen_core["$c"]=1
+      CORE_LIST+=("$cpu")
+    fi
+  done
 fi
+
+# ---- units to test: a single CPU, or all threads of one physical core
+UNITS=()
+declare -A seen_unit
+for cpu in "${CORE_LIST[@]}"; do
+  if [[ -z "${CORE_OF[$cpu]:-}" ]]; then
+    echo "Unknown logical CPU: $cpu" >&2
+    exit 1
+  fi
+  if [[ "$BOTH_THREADS" == "1" ]]; then
+    unit=$(siblings_of "$cpu")
+  else
+    unit=$cpu
+  fi
+  if [[ -z "${seen_unit["$unit"]:-}" ]]; then
+    seen_unit["$unit"]=1
+    UNITS+=("$unit")
+  fi
+done
 
 mkdir -p ../logs
 STAMP=$(date +%Y%m%d_%H%M)
-SUMMARY="../logs/core-cycle_${STAMP}.txt"
+SUMMARY="../logs/core-cycle_${STAMP}.log"
 child=""
 fifo=""
+cur_ylog=""
 
 log() { echo "[$(date '+%F %T')] $*" | tee -a "$SUMMARY"; }
 
 build_inputs() {
   # Main menu: 2 = Component Stress Tester, then 1 = Logical Cores,
-  # d = disable all cores, <core> = enable that core, blank = done.
+  # d = disable all cores, one line per CPU to enable, blank = done.
   # Then 8 = disable all tests, test numbers = enable, 2 = memory,
   # 4 = seconds per test, 5 = total time limit, 0 = start.
-  INPUTS=(2 1 d "$1" "" 8 "${TEST_NUMS[@]}" 2 "$MEM_BYTES" 4 "$DURATION" 5 "$LIMIT_SECS" 0)
+  local c
+  INPUTS=(2 1 d)
+  for c in $1; do INPUTS+=("$c"); done
+  INPUTS+=("" 8 "${TEST_NUMS[@]}" 2 "$MEM_BYTES" 4 "$DURATION" 5 "$LIMIT_SECS" 0)
 }
 
 if [[ "$DRY_RUN" == "1" ]]; then
-  for core in "${CORE_LIST[@]}"; do
-    build_inputs "$core"
-    echo "core ${core}: $(printf '[%s] ' "${INPUTS[@]}")"
+  for unit in "${UNITS[@]}"; do
+    build_inputs "$unit"
+    echo "CPUs ${unit}: $(printf '[%s] ' "${INPUTS[@]}")"
   done
   exit 0
 fi
@@ -116,6 +168,7 @@ cleanup() {
   fi
   exec 9>&- 2>/dev/null
   [[ -n "$fifo" ]] && rm -f "$fifo"
+  if [[ "$KEEP_YLOGS" == "0" && -n "$cur_ylog" ]]; then rm -f "$cur_ylog"; fi
   exit 130
 }
 trap cleanup INT TERM
@@ -144,13 +197,29 @@ stop_child() {
   wait "$child" 2>/dev/null
 }
 
-# run_core <core> <logfile>  ->  0 = passed, 1 = failed/aborted
+# Handles the y-cruncher log after a run: keep it, or delete it.
+# With KEEP_YLOGS=0, a failed run's last lines are copied to the master log.
+finish_ylog() {
+  local status=$1 ylog=$2
+  if [[ "$KEEP_YLOGS" == "0" ]]; then
+    if [[ "$status" -ne 0 && -f "$ylog" ]]; then
+      log "Last lines of the y-cruncher output:"
+      tail -n 20 "$ylog" | tr -d '\r' | sed 's/^/    /' | tee -a "$SUMMARY"
+    fi
+    rm -f "$ylog"
+  fi
+  cur_ylog=""
+}
+
+# run_core <unit: space-separated CPUs> <ylog path>  ->  0 = passed, 1 = failed/aborted
 run_core() {
-  local core=$1 ylog=$2 rc k busy ok attempt passes bad finished
+  local unit=$1 ylog=$2 rc k busy ok attempt passes bad finished result hint=""
+  cur_ylog=$ylog
+  [[ "$KEEP_YLOGS" == "1" ]] && hint=" See ${ylog}"
 
   fifo=$(mktemp -u /tmp/ycc.XXXXXX)
   mkfifo "$fifo"
-  build_inputs "$core"
+  build_inputs "$unit"
 
   # Same startup flags as run-params.sh. No [option], so y-cruncher shows its
   # menu and reads our keystrokes from the fifo.
@@ -170,29 +239,30 @@ run_core() {
     sleep "$KEY_DELAY"
   done
 
-  # Independent check: exactly the intended logical CPU must be busy.
+  # Independent check: exactly the intended logical CPU(s) must be busy.
   ok=0
   sleep 20
   for attempt in 1 2 3 4 5 6; do
     kill -0 "$child" 2>/dev/null || break
     busy=$(busy_cpus)
-    if [[ "$busy" == "$core" ]]; then
+    if [[ "$busy" == "$unit" ]]; then
       ok=1
       break
     fi
-    log "Core ${core}: check ${attempt}/6, busy CPUs: '${busy:-none}' (expected only ${core})"
+    log "CPUs ${unit}: check ${attempt}/6, busy CPUs: '${busy:-none}' (expected '${unit}')"
     sleep 5
   done
 
   if [[ "$ok" -ne 1 ]]; then
-    log "Core ${core}: ABORTED. y-cruncher was not running on only CPU ${core}. See ${ylog}"
+    log "CPUs ${unit}: ABORTED. y-cruncher was not running on exactly CPU(s) ${unit}.${hint}"
     stop_child
     exec 9>&-
     rm -f "$fifo"
     child=""
+    finish_ylog 1 "$ylog"
     return 1
   fi
-  log "Core ${core}: verified, only CPU ${core} is busy"
+  log "CPUs ${unit}: verified, only CPU(s) ${unit} busy"
   grep -E 'Time Limit:|Memory: ' "$ylog" 2>/dev/null | tail -n 2 | sed 's/^ */    applied: /' | tee -a "$SUMMARY"
 
   wait "$child"
@@ -208,30 +278,41 @@ run_core() {
   } 2>/dev/null | head -n 3)
   finished=$(grep -c 'Test Finished' "$ylog" 2>/dev/null)
 
+  result=0
   if [[ -n "$bad" ]]; then
-    log "Core ${core}: FAILED. y-cruncher reported:"
+    log "CPUs ${unit}: FAILED. y-cruncher reported:"
     log "$bad"
-    return 1
+    result=1
+  elif [[ "${passes:-0}" -lt 1 || "${finished:-0}" -lt 1 ]]; then
+    log "CPUs ${unit}: FAILED or incomplete (passes=${passes:-0}, finished=${finished:-0}, exit code ${rc}).${hint}"
+    result=1
+  else
+    log "CPUs ${unit}: PASSED (${passes} test runs, exit code ${rc})"
   fi
-  if [[ "${passes:-0}" -lt 1 || "${finished:-0}" -lt 1 ]]; then
-    log "Core ${core}: FAILED or incomplete (passes=${passes:-0}, finished=${finished:-0}, exit code ${rc}). See ${ylog}"
-    return 1
-  fi
-  log "Core ${core}: PASSED (${passes} test runs, exit code ${rc})"
-  return 0
+  finish_ylog "$result" "$ylog"
+  return "$result"
 }
 
-log "Tests: ${TEST_LOG_NAME} | ${MINUTES} min per core | ${DURATION} s per test | cores: ${CORE_LIST[*]} | loops: ${LOOPS} (0 = forever)"
+MODE="one thread per core"
+[[ "$BOTH_THREADS" == "1" ]] && MODE="both SMT threads per core"
+YLOG_MODE="per-run y-cruncher logs kept"
+[[ "$KEEP_YLOGS" == "0" ]] && YLOG_MODE="master log only"
+log "Tests: ${TEST_LOG_NAME} | ${MINUTES} min per core | ${DURATION} s per test | ${MODE} | ${YLOG_MODE}"
+log "Units to test (logical CPUs): $(printf '[%s] ' "${UNITS[@]}") | loops: ${LOOPS} (0 = forever)"
 
 pass=0
 while :; do
   pass=$((pass + 1))
   log "=== Pass ${pass} ==="
-  for core in "${CORE_LIST[@]}"; do
-    YLOG="../logs/${TEST_LOG_NAME}_core${core}_$(date +%Y%m%d_%H%M).log"
-    log "Core ${core}: starting, y-cruncher log: ${YLOG}"
-    if ! run_core "$core" "$YLOG"; then
-      log "Stopping. Lower the Curve Optimizer offset (less negative) for the physical core containing CPU ${core} and retest."
+  for unit in "${UNITS[@]}"; do
+    if [[ "$KEEP_YLOGS" == "0" ]]; then
+      YLOG=$(mktemp -u /tmp/ycc_ylog.XXXXXX)
+    else
+      YLOG="../logs/${TEST_LOG_NAME}_cpu${unit// /+}_$(date +%Y%m%d_%H%M).log"
+    fi
+    log "CPUs ${unit}: starting"
+    if ! run_core "$unit" "$YLOG"; then
+      log "Stopping. Lower the Curve Optimizer offset (less negative) for the physical core containing CPU(s) ${unit} and retest."
       exit 1
     fi
   done

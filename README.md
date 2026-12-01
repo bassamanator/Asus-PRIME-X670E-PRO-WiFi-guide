@@ -69,7 +69,7 @@ All of these sit within normal ranges for an EXPO 6000 MT/s configuration.
 
 ### CPU VDDIO / MC Voltage (setting + reading)
 
-- **What it is:** Voltage for the memory controller's I/O interface (also called VDDIO_MEM). It handles signaling between the CPU and the RAM.
+- **What it is:** Voltage for the memory controller's I/O interface (also called VDDIO_MEM). It handles signalling between the CPU and the RAM.
 - **Default:** About 1.1 V at JEDEC speeds. With EXPO, it usually follows DRAM VDDQ (for example 1.35 to 1.40 V).
 - **Typical safe range:** 1.1 to 1.4 V.
 - **Notes:** Keep it equal to or slightly above DRAM VDDQ. Your 1.38 V manual value matches your RAM voltage. The reading (1.392 V) is a few millivolts above the setting, which is normal.

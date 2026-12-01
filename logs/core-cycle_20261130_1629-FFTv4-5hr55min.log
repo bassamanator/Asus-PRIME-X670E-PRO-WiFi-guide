@@ -1,0 +1,64 @@
+[2026-11-30 16:29:53] Tests: FFTv4 | 30 min per core | 180 s per test | both SMT threads per core | master log only
+[2026-11-30 16:29:53] Units to test (logical CPUs): [0 6] [1 7] [2 8] [3 9] [4 10] [5 11]  | loops: 0 (0 = forever)
+[2026-11-30 16:29:53] === Pass 1 ===
+[2026-11-30 16:29:53] CPUs 0 6: starting
+[2026-11-30 16:30:25] CPUs 0 6: verified, only CPU(s) 0 6 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 17:00:00] CPUs 0 6: PASSED (10 test runs, exit code 0)
+[2026-11-30 17:00:00] CPUs 1 7: starting
+[2026-11-30 17:00:33] CPUs 1 7: verified, only CPU(s) 1 7 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 17:30:07] CPUs 1 7: PASSED (10 test runs, exit code 0)
+[2026-11-30 17:30:07] CPUs 2 8: starting
+[2026-11-30 17:30:40] CPUs 2 8: verified, only CPU(s) 2 8 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 18:00:15] CPUs 2 8: PASSED (10 test runs, exit code 0)
+[2026-11-30 18:00:15] CPUs 3 9: starting
+[2026-11-30 18:00:47] CPUs 3 9: verified, only CPU(s) 3 9 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 18:30:22] CPUs 3 9: PASSED (10 test runs, exit code 0)
+[2026-11-30 18:30:22] CPUs 4 10: starting
+[2026-11-30 18:30:55] CPUs 4 10: verified, only CPU(s) 4 10 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 19:00:30] CPUs 4 10: PASSED (10 test runs, exit code 0)
+[2026-11-30 19:00:30] CPUs 5 11: starting
+[2026-11-30 19:01:02] CPUs 5 11: verified, only CPU(s) 5 11 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 19:30:37] CPUs 5 11: PASSED (10 test runs, exit code 0)
+[2026-11-30 19:30:37] === Pass 2 ===
+[2026-11-30 19:30:37] CPUs 0 6: starting
+[2026-11-30 19:31:10] CPUs 0 6: verified, only CPU(s) 0 6 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 20:00:45] CPUs 0 6: PASSED (10 test runs, exit code 0)
+[2026-11-30 20:00:45] CPUs 1 7: starting
+[2026-11-30 20:01:17] CPUs 1 7: verified, only CPU(s) 1 7 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 20:30:52] CPUs 1 7: PASSED (10 test runs, exit code 0)
+[2026-11-30 20:30:52] CPUs 2 8: starting
+[2026-11-30 20:31:25] CPUs 2 8: verified, only CPU(s) 2 8 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 21:01:00] CPUs 2 8: PASSED (10 test runs, exit code 0)
+[2026-11-30 21:01:00] CPUs 3 9: starting
+[2026-11-30 21:01:32] CPUs 3 9: verified, only CPU(s) 3 9 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 21:31:07] CPUs 3 9: PASSED (10 test runs, exit code 0)
+[2026-11-30 21:31:07] CPUs 4 10: starting
+[2026-11-30 21:31:40] CPUs 4 10: verified, only CPU(s) 4 10 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 22:01:15] CPUs 4 10: PASSED (10 test runs, exit code 0)
+[2026-11-30 22:01:15] CPUs 5 11: starting
+[2026-11-30 22:01:47] CPUs 5 11: verified, only CPU(s) 5 11 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-11-30 22:25:42] Interrupted, stopping.
