@@ -8,17 +8,23 @@
 # Usage:   ./ycruncher/core-cycle-menu.sh <minutes-per-core> <test-name> [test-name ...]
 # Example: ./ycruncher/core-cycle-menu.sh 30 VT3
 #          BOTH_THREADS=1 KEEP_YLOGS=0 LOOPS=4 ./ycruncher/core-cycle-menu.sh 30 VT3
-#          CORES="2 3" ./ycruncher/core-cycle-menu.sh 30 VT3
+#          BOTH_THREADS=1 ./ycruncher/core-cycle-menu.sh 30 VT3
+#          CORES="4" BOTH_THREADS=1 ./ycruncher/core-cycle-menu.sh 0 VT3
+#
+# minutes-per-core = 0 sets no time limit: y-cruncher keeps its default "Run
+# Forever" and each core runs until you press Ctrl-C or a test fails. With more
+# than one core, only the first is ever reached, so use it with a single core.
 #
 # Test names (same as run-params.sh): BKT BBP SFTv4 SNT SVT FFTv4 N63 VT3
 #
 # Env vars:
 #   BOTH_THREADS  0 = load one thread per core, SMT sibling idle (default)
 #                 1 = load both SMT threads of each core at once
-#   KEEP_YLOGS    1 = keep one y-cruncher log per core run (default)
-#                 0 = keep only the master log; each y-cruncher log is parsed,
+#   KEEP_YLOGS    1 = keep one y-cruncher log per core run
+#                 0 = keep only the master log (default); each y-cruncher log is parsed,
 #                     then deleted (its last lines are copied into the master
-#                     log if a run fails)
+#                     log if a run fails). If you stop the script with Ctrl-C,
+#                     the log of the interrupted run is kept in ../logs.
 #   CORES         logical CPUs to test. Default: one CPU per physical core
 #                 (detected with lscpu). With BOTH_THREADS=1 each listed CPU is
 #                 expanded to all threads of its core, duplicates are skipped.
@@ -37,7 +43,7 @@ usage() {
   exit 1
 }
 
-if [[ $# -lt 2 || ! "$1" =~ ^[0-9]+$ || "$1" -lt 1 ]]; then
+if [[ $# -lt 2 || ! "$1" =~ ^[0-9]+$ ]]; then
   usage
 fi
 MINUTES=$1
@@ -69,18 +75,23 @@ for name in "$@"; do
 done
 
 BOTH_THREADS=${BOTH_THREADS:-0}
-KEEP_YLOGS=${KEEP_YLOGS:-1}
+KEEP_YLOGS=${KEEP_YLOGS:-0}
 MEM_BYTES=${MEM_BYTES:-18379987200}
 DURATION=${DURATION:-180}
 KEY_DELAY=${KEY_DELAY:-0.5}
 LOOPS=${LOOPS:-0}
 DRY_RUN=${DRY_RUN:-0}
 LIMIT_SECS=$((MINUTES * 60))
-BACKSTOP=$((LIMIT_SECS + DURATION + 180))
-
-if [[ "$LIMIT_SECS" -lt "$DURATION" ]]; then
-  echo "minutes-per-core (${MINUTES} min) is shorter than DURATION (${DURATION} s)." >&2
-  exit 1
+if [[ "$LIMIT_SECS" -eq 0 ]]; then
+  BACKSTOP=0 # timeout treats a duration of 0 as "no timeout"
+  TIME_DESC="until stopped"
+else
+  BACKSTOP=$((LIMIT_SECS + DURATION + 180))
+  TIME_DESC="${MINUTES} min per core"
+  if [[ "$LIMIT_SECS" -lt "$DURATION" ]]; then
+    echo "minutes-per-core (${MINUTES} min) is shorter than DURATION (${DURATION} s)." >&2
+    exit 1
+  fi
 fi
 
 # ---- topology: which logical CPUs share a physical core
@@ -136,6 +147,7 @@ SUMMARY="../logs/core-cycle_${STAMP}.log"
 child=""
 fifo=""
 cur_ylog=""
+cur_unit=""
 
 log() { echo "[$(date '+%F %T')] $*" | tee -a "$SUMMARY"; }
 
@@ -147,7 +159,10 @@ build_inputs() {
   local c
   INPUTS=(2 1 d)
   for c in $1; do INPUTS+=("$c"); done
-  INPUTS+=("" 8 "${TEST_NUMS[@]}" 2 "$MEM_BYTES" 4 "$DURATION" 5 "$LIMIT_SECS" 0)
+  INPUTS+=("" 8 "${TEST_NUMS[@]}" 2 "$MEM_BYTES" 4 "$DURATION")
+  # Option 5 is skipped when there is no limit, leaving y-cruncher's default "Run Forever".
+  if [[ "$LIMIT_SECS" -gt 0 ]]; then INPUTS+=(5 "$LIMIT_SECS"); fi
+  INPUTS+=(0)
 }
 
 if [[ "$DRY_RUN" == "1" ]]; then
@@ -159,6 +174,7 @@ if [[ "$DRY_RUN" == "1" ]]; then
 fi
 
 cleanup() {
+  local passes bad dest
   log "Interrupted, stopping."
   if [[ -n "$child" ]]; then
     kill -INT "$child" 2>/dev/null
@@ -168,7 +184,31 @@ cleanup() {
   fi
   exec 9>&- 2>/dev/null
   [[ -n "$fifo" ]] && rm -f "$fifo"
-  if [[ "$KEEP_YLOGS" == "0" && -n "$cur_ylog" ]]; then rm -f "$cur_ylog"; fi
+
+  # Report how far the interrupted run got, and always keep its y-cruncher log.
+  if [[ -n "$cur_ylog" && -f "$cur_ylog" ]]; then
+    passes=$(grep -c 'Running .*: Passed' "$cur_ylog" 2>/dev/null)
+    bad=$({
+      grep -E 'Running .*: ' "$cur_ylog" | grep -v 'Passed'
+      grep -iE 'failed|mismatch' "$cur_ylog"
+    } 2>/dev/null | head -n 3)
+    if [[ -n "$bad" ]]; then
+      log "CPUs ${cur_unit}: stopped manually, but y-cruncher had reported:"
+      log "$bad"
+    else
+      log "CPUs ${cur_unit}: stopped manually after ${passes:-0} passed test runs, no errors reported"
+    fi
+    if [[ "$KEEP_YLOGS" == "0" ]]; then
+      dest="../logs/${TEST_LOG_NAME}_cpu${cur_unit// /+}_interrupted_$(date +%Y%m%d_%H%M).log"
+      if mv "$cur_ylog" "$dest"; then
+        log "y-cruncher log kept: ${dest}"
+      else
+        log "y-cruncher log left at: ${cur_ylog}"
+      fi
+    else
+      log "y-cruncher log: ${cur_ylog}"
+    fi
+  fi
   exit 130
 }
 trap cleanup INT TERM
@@ -215,6 +255,7 @@ finish_ylog() {
 run_core() {
   local unit=$1 ylog=$2 rc k busy ok attempt passes bad finished result hint=""
   cur_ylog=$ylog
+  cur_unit=$unit
   [[ "$KEEP_YLOGS" == "1" ]] && hint=" See ${ylog}"
 
   fifo=$(mktemp -u /tmp/ycc.XXXXXX)
@@ -297,7 +338,7 @@ MODE="one thread per core"
 [[ "$BOTH_THREADS" == "1" ]] && MODE="both SMT threads per core"
 YLOG_MODE="per-run y-cruncher logs kept"
 [[ "$KEEP_YLOGS" == "0" ]] && YLOG_MODE="master log only"
-log "Tests: ${TEST_LOG_NAME} | ${MINUTES} min per core | ${DURATION} s per test | ${MODE} | ${YLOG_MODE}"
+log "Tests: ${TEST_LOG_NAME} | ${TIME_DESC} | ${DURATION} s per test | ${MODE} | ${YLOG_MODE}"
 log "Units to test (logical CPUs): $(printf '[%s] ' "${UNITS[@]}") | loops: ${LOOPS} (0 = forever)"
 
 pass=0

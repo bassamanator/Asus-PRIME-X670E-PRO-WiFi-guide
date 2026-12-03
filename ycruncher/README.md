@@ -1,4 +1,4 @@
-# Corrected hardware errors
+## Corrected hardware errors
 
 Check after long runs.
 
@@ -6,7 +6,7 @@ Check after long runs.
 journalctl -k | grep -i -E "mce|hardware error"
 ```
 
-# Cpu cores
+## Cpu Cores
 
 | CPU | CORE | CPU |
 | --- | --- | --- |

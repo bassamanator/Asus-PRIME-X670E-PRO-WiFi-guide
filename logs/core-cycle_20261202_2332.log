@@ -1,0 +1,15 @@
+[2026-12-02 23:32:10] Tests: VT3 | 30 min per core | 180 s per test | both SMT threads per core | master log only
+[2026-12-02 23:32:10] Units to test (logical CPUs): [0 6] [1 7] [2 8] [3 9] [4 10] [5 11]  | loops: 0 (0 = forever)
+[2026-12-02 23:32:10] === Pass 1 ===
+[2026-12-02 23:32:10] CPUs 0 6: starting
+[2026-12-02 23:32:43] CPUs 0 6: verified, only CPU(s) 0 6 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-12-03 00:03:14] CPUs 0 6: PASSED (10 test runs, exit code 0)
+[2026-12-03 00:03:14] CPUs 1 7: starting
+[2026-12-03 00:03:46] CPUs 1 7: verified, only CPU(s) 1 7 busy
+    applied: 2   Memory:             17.1 GiB  ( 8.56 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / 1,800 seconds total
+[2026-12-03 00:18:35] Interrupted, stopping.
+[2026-12-03 00:18:38] CPUs 1 7: stopped manually after 0 passed test runs, no errors reported
+[2026-12-03 00:18:38] y-cruncher log kept: ../logs/VT3_cpu1+7_interrupted_20261203_0018.log
