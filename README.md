@@ -14,7 +14,7 @@ A reference for the voltage settings and readings on the **Ai Tweaker** page and
 
 ## Part 1: CPU Voltages (Ai Tweaker page)
 
-![Ai Tweaker page: Actual VRM Core Voltage, Core VID, SOC and VDDIO / MC voltage](.github/images/bios/ai-3.webp)
+![Ai Tweaker page: Actual VRM Core Voltage, Core VID, SOC and VDDIO / MC voltage](.github/images/bios/ai-1.webp)
 
 ### Actual VRM Core Voltage (setting + reading)
 

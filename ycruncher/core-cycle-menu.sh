@@ -17,14 +17,19 @@
 #
 # Test names (same as run-params.sh): BKT BBP SFTv4 SNT SVT FFTv4 N63 VT3
 #
+# Master log: ../logs/core-cycle_<timestamp>-<tests>.log. When the script ends
+# (finished, failed or stopped) it logs the total runtime and renames the file
+# to add it, e.g. core-cycle_20261205_0616-VT3-5hr55min.log or ...-VT3-55min.log
+#
 # Env vars:
 #   BOTH_THREADS  0 = load one thread per core, SMT sibling idle (default)
 #                 1 = load both SMT threads of each core at once
-#   KEEP_YLOGS    1 = keep one y-cruncher log per core run
-#                 0 = keep only the master log (default); each y-cruncher log is parsed,
+#   KEEP_YLOGS    0 = keep only the master log; each y-cruncher log is parsed,
 #                     then deleted (its last lines are copied into the master
-#                     log if a run fails). If you stop the script with Ctrl-C,
-#                     the log of the interrupted run is kept in ../logs.
+#                     log if a run fails) (default)
+#                 1 = also keep one y-cruncher log per core run in ../logs
+#                 A run you stop with Ctrl-C never leaves a y-cruncher log in
+#                 either mode; the master log just records the interruption.
 #   CORES         logical CPUs to test. Default: one CPU per physical core
 #                 (detected with lscpu). With BOTH_THREADS=1 each listed CPU is
 #                 expanded to all threads of its core, duplicates are skipped.
@@ -143,7 +148,8 @@ done
 
 mkdir -p ../logs
 STAMP=$(date +%Y%m%d_%H%M)
-SUMMARY="../logs/core-cycle_${STAMP}.log"
+SUMMARY="../logs/core-cycle_${STAMP}-${TEST_LOG_NAME}.log"
+START_EPOCH=$(date +%s)
 child=""
 fifo=""
 cur_ylog=""
@@ -173,8 +179,34 @@ if [[ "$DRY_RUN" == "1" ]]; then
   exit 0
 fi
 
+fmt_runtime() {
+  local mins=$((($1 + 30) / 60))
+  if ((mins < 60)); then
+    echo "${mins}min"
+  else
+    echo "$((mins / 60))hr$((mins % 60))min"
+  fi
+}
+
+# Runs on every exit: logs the total runtime, then renames the master log to
+# include it. Nothing may write to the old path after the rename.
+finalize() {
+  local rc=$? elapsed rt dest
+  trap - EXIT INT TERM
+  elapsed=$(($(date +%s) - START_EPOCH))
+  rt=$(fmt_runtime "$elapsed")
+  log "Total runtime: ${rt} (${elapsed} s)"
+  dest="../logs/core-cycle_${STAMP}-${TEST_LOG_NAME}-${rt}.log"
+  if mv -n "$SUMMARY" "$dest" 2>/dev/null && [[ ! -e "$SUMMARY" ]]; then
+    SUMMARY=$dest
+  fi
+  echo "Master log: ${SUMMARY}"
+  exit "$rc"
+}
+trap finalize EXIT
+
 cleanup() {
-  local passes bad dest
+  local passes bad
   log "Interrupted, stopping."
   if [[ -n "$child" ]]; then
     kill -INT "$child" 2>/dev/null
@@ -185,7 +217,7 @@ cleanup() {
   exec 9>&- 2>/dev/null
   [[ -n "$fifo" ]] && rm -f "$fifo"
 
-  # Report how far the interrupted run got, and always keep its y-cruncher log.
+  # Report how far the interrupted run got, then discard its y-cruncher log.
   if [[ -n "$cur_ylog" && -f "$cur_ylog" ]]; then
     passes=$(grep -c 'Running .*: Passed' "$cur_ylog" 2>/dev/null)
     bad=$({
@@ -198,16 +230,8 @@ cleanup() {
     else
       log "CPUs ${cur_unit}: stopped manually after ${passes:-0} passed test runs, no errors reported"
     fi
-    if [[ "$KEEP_YLOGS" == "0" ]]; then
-      dest="../logs/${TEST_LOG_NAME}_cpu${cur_unit// /+}_interrupted_$(date +%Y%m%d_%H%M).log"
-      if mv "$cur_ylog" "$dest"; then
-        log "y-cruncher log kept: ${dest}"
-      else
-        log "y-cruncher log left at: ${cur_ylog}"
-      fi
-    else
-      log "y-cruncher log: ${cur_ylog}"
-    fi
+    rm -f "$cur_ylog"
+    log "y-cruncher log not saved (manual stop)"
   fi
   exit 130
 }
