@@ -10,10 +10,11 @@
 #          BOTH_THREADS=1 KEEP_YLOGS=0 LOOPS=4 ./ycruncher/core-cycle-menu.sh 30 VT3
 #          BOTH_THREADS=1 ./ycruncher/core-cycle-menu.sh 30 VT3
 #          CORES="4" BOTH_THREADS=1 ./ycruncher/core-cycle-menu.sh 0 VT3
+#          ALL_CORES=1 ./ycruncher/core-cycle-menu.sh 720 VT3
 #
 # minutes-per-core = 0 sets no time limit: y-cruncher keeps its default "Run
 # Forever" and each core runs until you press Ctrl-C or a test fails. With more
-# than one core, only the first is ever reached, so use it with a single core.
+# than one core, only the first is ever reached, so use it with a single core or with ALL_CORES=1.
 #
 # Test names (same as run-params.sh): BKT BBP SFTv4 SNT SVT FFTv4 N63 VT3
 #
@@ -24,6 +25,9 @@
 # Env vars:
 #   BOTH_THREADS  0 = load one thread per core, SMT sibling idle (default)
 #                 1 = load both SMT threads of each core at once
+#   ALL_CORES     1 = no cycling: one run on all cores and threads at once, like
+#                     run-params.sh. Ignores CORES and BOTH_THREADS. The
+#                     minutes argument is then the length of that single run.
 #   KEEP_YLOGS    0 = keep only the master log; each y-cruncher log is parsed,
 #                     then deleted (its last lines are copied into the master
 #                     log if a run fails) (default)
@@ -80,6 +84,7 @@ for name in "$@"; do
 done
 
 BOTH_THREADS=${BOTH_THREADS:-0}
+ALL_CORES=${ALL_CORES:-0}
 KEEP_YLOGS=${KEEP_YLOGS:-0}
 MEM_BYTES=${MEM_BYTES:-18379987200}
 DURATION=${DURATION:-180}
@@ -146,6 +151,12 @@ for cpu in "${CORE_LIST[@]}"; do
   fi
 done
 
+# ALL_CORES=1: replace the list with one unit that means every logical CPU.
+ALL_CPUS=$(printf '%s\n' "${!CORE_OF[@]}" | sort -n | xargs)
+if [[ "$ALL_CORES" == "1" ]]; then
+  UNITS=("all")
+fi
+
 mkdir -p ../logs
 STAMP=$(date +%Y%m%d_%H%M)
 SUMMARY="../logs/core-cycle_${STAMP}-${TEST_LOG_NAME}.log"
@@ -163,8 +174,12 @@ build_inputs() {
   # Then 8 = disable all tests, test numbers = enable, 2 = memory,
   # 4 = seconds per test, 5 = total time limit, 0 = start.
   local c
-  INPUTS=(2 1 d)
-  for c in $1; do INPUTS+=("$c"); done
+  if [[ "$1" == "all" ]]; then
+    INPUTS=(2 1 a) # a = enable all logical cores
+  else
+    INPUTS=(2 1 d)
+    for c in $1; do INPUTS+=("$c"); done
+  fi
   INPUTS+=("" 8 "${TEST_NUMS[@]}" 2 "$MEM_BYTES" 4 "$DURATION")
   # Option 5 is skipped when there is no limit, leaving y-cruncher's default "Run Forever".
   if [[ "$LIMIT_SECS" -gt 0 ]]; then INPUTS+=(5 "$LIMIT_SECS"); fi
@@ -277,9 +292,11 @@ finish_ylog() {
 
 # run_core <unit: space-separated CPUs> <ylog path>  ->  0 = passed, 1 = failed/aborted
 run_core() {
-  local unit=$1 ylog=$2 rc k busy ok attempt passes bad finished result hint=""
+  local unit=$1 ylog=$2 rc k busy ok attempt passes bad finished result expected hint=""
   cur_ylog=$ylog
   cur_unit=$unit
+  expected=$unit
+  [[ "$unit" == "all" ]] && expected=$ALL_CPUS
   [[ "$KEEP_YLOGS" == "1" ]] && hint=" See ${ylog}"
 
   fifo=$(mktemp -u /tmp/ycc.XXXXXX)
@@ -310,16 +327,16 @@ run_core() {
   for attempt in 1 2 3 4 5 6; do
     kill -0 "$child" 2>/dev/null || break
     busy=$(busy_cpus)
-    if [[ "$busy" == "$unit" ]]; then
+    if [[ "$busy" == "$expected" ]]; then
       ok=1
       break
     fi
-    log "CPUs ${unit}: check ${attempt}/6, busy CPUs: '${busy:-none}' (expected '${unit}')"
+    log "CPUs ${unit}: check ${attempt}/6, busy CPUs: '${busy:-none}' (expected '${expected}')"
     sleep 5
   done
 
   if [[ "$ok" -ne 1 ]]; then
-    log "CPUs ${unit}: ABORTED. y-cruncher was not running on exactly CPU(s) ${unit}.${hint}"
+    log "CPUs ${unit}: ABORTED. y-cruncher was not busy on exactly CPU(s) ${expected}.${hint}"
     stop_child
     exec 9>&-
     rm -f "$fifo"
@@ -327,7 +344,7 @@ run_core() {
     finish_ylog 1 "$ylog"
     return 1
   fi
-  log "CPUs ${unit}: verified, only CPU(s) ${unit} busy"
+  log "CPUs ${unit}: verified, busy CPUs: ${busy}"
   grep -E 'Time Limit:|Memory: ' "$ylog" 2>/dev/null | tail -n 2 | sed 's/^ */    applied: /' | tee -a "$SUMMARY"
 
   wait "$child"
@@ -360,6 +377,7 @@ run_core() {
 
 MODE="one thread per core"
 [[ "$BOTH_THREADS" == "1" ]] && MODE="both SMT threads per core"
+[[ "$ALL_CORES" == "1" ]] && MODE="all cores and threads at once (no cycling)"
 YLOG_MODE="per-run y-cruncher logs kept"
 [[ "$KEEP_YLOGS" == "0" ]] && YLOG_MODE="master log only"
 log "Tests: ${TEST_LOG_NAME} | ${TIME_DESC} | ${DURATION} s per test | ${MODE} | ${YLOG_MODE}"
@@ -377,7 +395,11 @@ while :; do
     fi
     log "CPUs ${unit}: starting"
     if ! run_core "$unit" "$YLOG"; then
-      log "Stopping. Lower the Curve Optimizer offset (less negative) for the physical core containing CPU(s) ${unit} and retest."
+      if [[ "$unit" == "all" ]]; then
+        log "Stopping. An all-core run can't tell which core failed; run the per-core mode (without ALL_CORES) to find it."
+      else
+        log "Stopping. Lower the Curve Optimizer offset (less negative) for the physical core containing CPU(s) ${unit} and retest."
+      fi
       exit 1
     fi
   done
