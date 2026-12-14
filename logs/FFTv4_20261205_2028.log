@@ -1,0 +1,924 @@
+
+Checking processor/OS features...
+
+Required Features:
+    x64, ABM, BMI1, BMI2, ADX,
+    SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2,
+    AVX, FMA3, AVX2,
+    AVX512-(F/CD/VL/BW/DQ/IFMA/VBMI/VBMI2/GFNI)
+
+
+
+Reading Hardware Topology...
+
+Logical Cores:
+    0-11
+
+Physical Cores:
+    0-5
+
+NUMA Node 0:
+    0-11
+
+Scheduling Group 0:
+    0-11
+
+
+
+Component Stress Tester
+
+  1   Logical Cores:      12
+  2   Memory:             20.8 GiB  ( 1.74 GiB per thread )
+  3   NUMA Mode:          Local - Memory allocated from local thread.
+  4/5 Time Limit:         180 seconds per test / Run Forever
+  6   Stop on Error:      Enabled
+
+ 7/8  Enable All Tests / Disable All Tests
+ 9/10 Load/Save Configuration File
+
+  #  Tag   Test Name                   Mem/Thread  Component      CPU------Mem
+ 11  BKT   Basecase + Karatsuba          Disabled  Scalar Integer  -|--------
+ 12  BBP   BBP Digit Extraction          Disabled  AVX512 Float    |---------
+ 13  SFTv4 Small In-Cache FFTv4          Disabled  AVX512 Float    -|--------
+ 14  SNT   Small In-Cache N63            Disabled  AVX512 Integer  --|-------
+ 15  SVT   Small In-Cache VT3            Disabled  AVX512 Integer  --|-------
+ 16  FFTv4 Fast Fourier Transform (v4)    246 MiB  AVX512 Float    ---------|
+ 17  N63   Classic NTT (v2)              Disabled  AVX512 Integer  -----|----
+ 18  VT3   Vector Transform (v3)         Disabled  AVX512 Integer  ------|---
+
+  0   Start Stress-Testing!
+
+
+Allocating Memory...
+  Core   1:   246 MiB  node 0 (100%)
+  Core   0:   246 MiB  node 0 (100%)
+  Core   2:   246 MiB  node 0 (100%)
+  Core   5:   246 MiB  node 0 (100%)
+  Core   4:   246 MiB  node 0 (100%)
+  Core   6:   246 MiB  node 0 (100%)
+  Core   7:   246 MiB  node 0 (100%)
+  Core   3:   246 MiB  node 0 (100%)
+  Core   8:   246 MiB  node 0 (100%)
+  Core   9:   246 MiB  node 0 (100%)
+  Core  10:   246 MiB  node 0 (100%)
+  Core  11:   246 MiB  node 0 (100%)
+
+Iteration: 0  Total Elapsed Time: 0.274 seconds  ( 0.005 minutes )
+Running FFTv4: Passed  Test Speed:  2.54 * 10^09  bits / sec
+
+Iteration: 1  Total Elapsed Time: 180.398 seconds  ( 3.007 minutes )
+Running FFTv4: Passed  Test Speed:  2.54 * 10^09  bits / sec
+
+Iteration: 2  Total Elapsed Time: 360.556 seconds  ( 6.009 minutes )
+Running FFTv4: Passed  Test Speed:  2.54 * 10^09  bits / sec
+
+Iteration: 3  Total Elapsed Time: 540.674 seconds  ( 9.011 minutes )
+Running FFTv4: Passed  Test Speed:  2.54 * 10^09  bits / sec
+
+Iteration: 4  Total Elapsed Time: 720.748 seconds  ( 12.012 minutes )
+Running FFTv4: Passed  Test Speed:  2.42 * 10^09  bits / sec
+
+Iteration: 5  Total Elapsed Time: 900.898 seconds  ( 15.015 minutes )
+Running FFTv4: Passed  Test Speed:  2.34 * 10^09  bits / sec
+
+Iteration: 6  Total Elapsed Time: 1080.990 seconds  ( 18.016 minutes )
+Running FFTv4: Passed  Test Speed:  2.41 * 10^09  bits / sec
+
+Iteration: 7  Total Elapsed Time: 1261.120 seconds  ( 21.019 minutes )
+Running FFTv4: Passed  Test Speed:  2.41 * 10^09  bits / sec
+
+Iteration: 8  Total Elapsed Time: 1441.219 seconds  ( 24.020 minutes )
+Running FFTv4: Passed  Test Speed:  2.39 * 10^09  bits / sec
+
+Iteration: 9  Total Elapsed Time: 1621.364 seconds  ( 27.023 minutes )
+Running FFTv4: Passed  Test Speed:  2.43 * 10^09  bits / sec
+
+Iteration: 10  Total Elapsed Time: 1801.509 seconds  ( 30.025 minutes )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 11  Total Elapsed Time: 1981.644 seconds  ( 33.027 minutes )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 12  Total Elapsed Time: 2161.790 seconds  ( 36.030 minutes )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 13  Total Elapsed Time: 2341.913 seconds  ( 39.032 minutes )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 14  Total Elapsed Time: 2522.056 seconds  ( 42.034 minutes )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 15  Total Elapsed Time: 2702.152 seconds  ( 45.036 minutes )
+Running FFTv4: Passed  Test Speed:  2.44 * 10^09  bits / sec
+
+Iteration: 16  Total Elapsed Time: 2882.256 seconds  ( 48.038 minutes )
+Running FFTv4: Passed  Test Speed:  2.43 * 10^09  bits / sec
+
+Iteration: 17  Total Elapsed Time: 3062.426 seconds  ( 51.040 minutes )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 18  Total Elapsed Time: 3242.559 seconds  ( 54.043 minutes )
+Running FFTv4: Passed  Test Speed:  2.43 * 10^09  bits / sec
+
+Iteration: 19  Total Elapsed Time: 3422.688 seconds  ( 57.045 minutes )
+Running FFTv4: Passed  Test Speed:  2.43 * 10^09  bits / sec
+
+Iteration: 20  Total Elapsed Time: 3602.792 seconds  ( 60.047 minutes )
+Running FFTv4: Passed  Test Speed:  2.44 * 10^09  bits / sec
+
+Iteration: 21  Total Elapsed Time: 3782.945 seconds  ( 63.049 minutes )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 22  Total Elapsed Time: 3963.118 seconds  ( 66.052 minutes )
+Running FFTv4: Passed  Test Speed:  2.49 * 10^09  bits / sec
+
+Iteration: 23  Total Elapsed Time: 4143.215 seconds  ( 69.054 minutes )
+Running FFTv4: Passed  Test Speed:  2.49 * 10^09  bits / sec
+
+Iteration: 24  Total Elapsed Time: 4323.332 seconds  ( 72.056 minutes )
+Running FFTv4: Passed  Test Speed:  2.49 * 10^09  bits / sec
+
+Iteration: 25  Total Elapsed Time: 4503.441 seconds  ( 75.057 minutes )
+Running FFTv4: Passed  Test Speed:  2.49 * 10^09  bits / sec
+
+Iteration: 26  Total Elapsed Time: 4683.563 seconds  ( 78.059 minutes )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 27  Total Elapsed Time: 4863.692 seconds  ( 81.062 minutes )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 28  Total Elapsed Time: 5043.873 seconds  ( 84.065 minutes )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 29  Total Elapsed Time: 5224.004 seconds  ( 87.067 minutes )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 30  Total Elapsed Time: 5404.128 seconds  ( 90.069 minutes )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 31  Total Elapsed Time: 5584.276 seconds  ( 93.071 minutes )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 32  Total Elapsed Time: 5764.395 seconds  ( 96.073 minutes )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 33  Total Elapsed Time: 5944.542 seconds  ( 99.076 minutes )
+Running FFTv4: Passed  Test Speed:  2.49 * 10^09  bits / sec
+
+Iteration: 34  Total Elapsed Time: 6124.695 seconds  ( 102.078 minutes )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 35  Total Elapsed Time: 6304.830 seconds  ( 105.080 minutes )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 36  Total Elapsed Time: 6484.980 seconds  ( 108.083 minutes )
+Running FFTv4: Passed  Test Speed:  2.44 * 10^09  bits / sec
+
+Iteration: 37  Total Elapsed Time: 6665.062 seconds  ( 111.084 minutes )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 38  Total Elapsed Time: 6845.175 seconds  ( 114.086 minutes )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 39  Total Elapsed Time: 7025.307 seconds  ( 117.088 minutes )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 40  Total Elapsed Time: 7205.484 seconds  ( 2.002 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 41  Total Elapsed Time: 7385.564 seconds  ( 2.052 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 42  Total Elapsed Time: 7565.679 seconds  ( 2.102 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 43  Total Elapsed Time: 7745.803 seconds  ( 2.152 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 44  Total Elapsed Time: 7925.905 seconds  ( 2.202 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 45  Total Elapsed Time: 8106.040 seconds  ( 2.252 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 46  Total Elapsed Time: 8286.195 seconds  ( 2.302 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 47  Total Elapsed Time: 8466.332 seconds  ( 2.352 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 48  Total Elapsed Time: 8646.458 seconds  ( 2.402 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 49  Total Elapsed Time: 8826.598 seconds  ( 2.452 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 50  Total Elapsed Time: 9006.715 seconds  ( 2.502 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 51  Total Elapsed Time: 9186.827 seconds  ( 2.552 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 52  Total Elapsed Time: 9366.914 seconds  ( 2.602 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 53  Total Elapsed Time: 9547.045 seconds  ( 2.652 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 54  Total Elapsed Time: 9727.176 seconds  ( 2.702 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 55  Total Elapsed Time: 9907.337 seconds  ( 2.752 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 56  Total Elapsed Time: 10087.455 seconds  ( 2.802 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 57  Total Elapsed Time: 10267.606 seconds  ( 2.852 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 58  Total Elapsed Time: 10447.715 seconds  ( 2.902 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 59  Total Elapsed Time: 10627.868 seconds  ( 2.952 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 60  Total Elapsed Time: 10807.992 seconds  ( 3.002 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 61  Total Elapsed Time: 10988.112 seconds  ( 3.052 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 62  Total Elapsed Time: 11168.255 seconds  ( 3.102 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 63  Total Elapsed Time: 11348.400 seconds  ( 3.152 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 64  Total Elapsed Time: 11528.541 seconds  ( 3.202 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 65  Total Elapsed Time: 11708.689 seconds  ( 3.252 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 66  Total Elapsed Time: 11888.766 seconds  ( 3.302 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 67  Total Elapsed Time: 12068.874 seconds  ( 3.352 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 68  Total Elapsed Time: 12249.012 seconds  ( 3.403 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 69  Total Elapsed Time: 12429.080 seconds  ( 3.453 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 70  Total Elapsed Time: 12609.206 seconds  ( 3.503 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 71  Total Elapsed Time: 12789.335 seconds  ( 3.553 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 72  Total Elapsed Time: 12969.450 seconds  ( 3.603 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 73  Total Elapsed Time: 13149.571 seconds  ( 3.653 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 74  Total Elapsed Time: 13329.681 seconds  ( 3.703 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 75  Total Elapsed Time: 13509.849 seconds  ( 3.753 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 76  Total Elapsed Time: 13689.956 seconds  ( 3.803 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 77  Total Elapsed Time: 13870.094 seconds  ( 3.853 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 78  Total Elapsed Time: 14050.209 seconds  ( 3.903 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 79  Total Elapsed Time: 14230.328 seconds  ( 3.953 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 80  Total Elapsed Time: 14410.434 seconds  ( 4.003 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 81  Total Elapsed Time: 14590.573 seconds  ( 4.053 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 82  Total Elapsed Time: 14770.673 seconds  ( 4.103 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 83  Total Elapsed Time: 14950.822 seconds  ( 4.153 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 84  Total Elapsed Time: 15130.946 seconds  ( 4.203 hours )
+Running FFTv4: Passed  Test Speed:  2.44 * 10^09  bits / sec
+
+Iteration: 85  Total Elapsed Time: 15311.110 seconds  ( 4.253 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 86  Total Elapsed Time: 15491.237 seconds  ( 4.303 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 87  Total Elapsed Time: 15671.341 seconds  ( 4.353 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 88  Total Elapsed Time: 15851.468 seconds  ( 4.403 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 89  Total Elapsed Time: 16031.600 seconds  ( 4.453 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 90  Total Elapsed Time: 16211.722 seconds  ( 4.503 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 91  Total Elapsed Time: 16391.845 seconds  ( 4.553 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 92  Total Elapsed Time: 16571.923 seconds  ( 4.603 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 93  Total Elapsed Time: 16752.015 seconds  ( 4.653 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 94  Total Elapsed Time: 16932.163 seconds  ( 4.703 hours )
+Running FFTv4: Passed  Test Speed:  2.43 * 10^09  bits / sec
+
+Iteration: 95  Total Elapsed Time: 17112.303 seconds  ( 4.753 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 96  Total Elapsed Time: 17292.448 seconds  ( 4.803 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 97  Total Elapsed Time: 17472.598 seconds  ( 4.853 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 98  Total Elapsed Time: 17652.711 seconds  ( 4.904 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 99  Total Elapsed Time: 17832.845 seconds  ( 4.954 hours )
+Running FFTv4: Passed  Test Speed:  2.49 * 10^09  bits / sec
+
+Iteration: 100  Total Elapsed Time: 18012.972 seconds  ( 5.004 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 101  Total Elapsed Time: 18193.074 seconds  ( 5.054 hours )
+Running FFTv4: Passed  Test Speed:  2.42 * 10^09  bits / sec
+
+Iteration: 102  Total Elapsed Time: 18373.212 seconds  ( 5.104 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 103  Total Elapsed Time: 18553.352 seconds  ( 5.154 hours )
+Running FFTv4: Passed  Test Speed:  2.45 * 10^09  bits / sec
+
+Iteration: 104  Total Elapsed Time: 18733.527 seconds  ( 5.204 hours )
+Running FFTv4: Passed  Test Speed:  2.44 * 10^09  bits / sec
+
+Iteration: 105  Total Elapsed Time: 18913.623 seconds  ( 5.254 hours )
+Running FFTv4: Passed  Test Speed:  2.42 * 10^09  bits / sec
+
+Iteration: 106  Total Elapsed Time: 19093.745 seconds  ( 5.304 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 107  Total Elapsed Time: 19273.842 seconds  ( 5.354 hours )
+Running FFTv4: Passed  Test Speed:  2.43 * 10^09  bits / sec
+
+Iteration: 108  Total Elapsed Time: 19453.972 seconds  ( 5.404 hours )
+Running FFTv4: Passed  Test Speed:  2.42 * 10^09  bits / sec
+
+Iteration: 109  Total Elapsed Time: 19634.119 seconds  ( 5.454 hours )
+Running FFTv4: Passed  Test Speed:  2.46 * 10^09  bits / sec
+
+Iteration: 110  Total Elapsed Time: 19814.250 seconds  ( 5.504 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 111  Total Elapsed Time: 19994.416 seconds  ( 5.554 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 112  Total Elapsed Time: 20174.565 seconds  ( 5.604 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 113  Total Elapsed Time: 20354.692 seconds  ( 5.654 hours )
+Running FFTv4: Passed  Test Speed:  2.49 * 10^09  bits / sec
+
+Iteration: 114  Total Elapsed Time: 20534.822 seconds  ( 5.704 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 115  Total Elapsed Time: 20714.936 seconds  ( 5.754 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 116  Total Elapsed Time: 20895.050 seconds  ( 5.804 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 117  Total Elapsed Time: 21075.205 seconds  ( 5.854 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 118  Total Elapsed Time: 21255.371 seconds  ( 5.904 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 119  Total Elapsed Time: 21435.496 seconds  ( 5.954 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 120  Total Elapsed Time: 21615.610 seconds  ( 6.004 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 121  Total Elapsed Time: 21795.760 seconds  ( 6.054 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 122  Total Elapsed Time: 21975.881 seconds  ( 6.104 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 123  Total Elapsed Time: 22156.081 seconds  ( 6.154 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 124  Total Elapsed Time: 22336.171 seconds  ( 6.204 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 125  Total Elapsed Time: 22516.281 seconds  ( 6.255 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 126  Total Elapsed Time: 22696.424 seconds  ( 6.305 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 127  Total Elapsed Time: 22876.572 seconds  ( 6.355 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 128  Total Elapsed Time: 23056.708 seconds  ( 6.405 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 129  Total Elapsed Time: 23236.828 seconds  ( 6.455 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 130  Total Elapsed Time: 23416.964 seconds  ( 6.505 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 131  Total Elapsed Time: 23597.084 seconds  ( 6.555 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 132  Total Elapsed Time: 23777.247 seconds  ( 6.605 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 133  Total Elapsed Time: 23957.410 seconds  ( 6.655 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 134  Total Elapsed Time: 24137.515 seconds  ( 6.705 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 135  Total Elapsed Time: 24317.683 seconds  ( 6.755 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 136  Total Elapsed Time: 24497.788 seconds  ( 6.805 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 137  Total Elapsed Time: 24677.920 seconds  ( 6.855 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 138  Total Elapsed Time: 24858.076 seconds  ( 6.905 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 139  Total Elapsed Time: 25038.207 seconds  ( 6.955 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 140  Total Elapsed Time: 25218.350 seconds  ( 7.005 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 141  Total Elapsed Time: 25398.486 seconds  ( 7.055 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 142  Total Elapsed Time: 25578.595 seconds  ( 7.105 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 143  Total Elapsed Time: 25758.711 seconds  ( 7.155 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 144  Total Elapsed Time: 25938.828 seconds  ( 7.205 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 145  Total Elapsed Time: 26118.996 seconds  ( 7.255 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 146  Total Elapsed Time: 26299.124 seconds  ( 7.305 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 147  Total Elapsed Time: 26479.267 seconds  ( 7.355 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 148  Total Elapsed Time: 26659.396 seconds  ( 7.405 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 149  Total Elapsed Time: 26839.557 seconds  ( 7.455 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 150  Total Elapsed Time: 27019.731 seconds  ( 7.505 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 151  Total Elapsed Time: 27199.854 seconds  ( 7.556 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 152  Total Elapsed Time: 27380.022 seconds  ( 7.606 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 153  Total Elapsed Time: 27560.174 seconds  ( 7.656 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 154  Total Elapsed Time: 27740.322 seconds  ( 7.706 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 155  Total Elapsed Time: 27920.437 seconds  ( 7.756 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 156  Total Elapsed Time: 28100.583 seconds  ( 7.806 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 157  Total Elapsed Time: 28280.718 seconds  ( 7.856 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 158  Total Elapsed Time: 28460.862 seconds  ( 7.906 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 159  Total Elapsed Time: 28640.983 seconds  ( 7.956 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 160  Total Elapsed Time: 28821.113 seconds  ( 8.006 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 161  Total Elapsed Time: 29001.261 seconds  ( 8.056 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 162  Total Elapsed Time: 29181.347 seconds  ( 8.106 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 163  Total Elapsed Time: 29361.489 seconds  ( 8.156 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 164  Total Elapsed Time: 29541.646 seconds  ( 8.206 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 165  Total Elapsed Time: 29721.796 seconds  ( 8.256 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 166  Total Elapsed Time: 29901.903 seconds  ( 8.306 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 167  Total Elapsed Time: 30082.012 seconds  ( 8.356 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 168  Total Elapsed Time: 30262.153 seconds  ( 8.406 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 169  Total Elapsed Time: 30442.261 seconds  ( 8.456 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 170  Total Elapsed Time: 30622.379 seconds  ( 8.506 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 171  Total Elapsed Time: 30802.493 seconds  ( 8.556 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 172  Total Elapsed Time: 30982.615 seconds  ( 8.606 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 173  Total Elapsed Time: 31162.746 seconds  ( 8.656 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 174  Total Elapsed Time: 31342.862 seconds  ( 8.706 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 175  Total Elapsed Time: 31522.998 seconds  ( 8.756 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 176  Total Elapsed Time: 31703.108 seconds  ( 8.806 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 177  Total Elapsed Time: 31883.231 seconds  ( 8.856 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 178  Total Elapsed Time: 32063.379 seconds  ( 8.906 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 179  Total Elapsed Time: 32243.460 seconds  ( 8.957 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 180  Total Elapsed Time: 32423.579 seconds  ( 9.007 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 181  Total Elapsed Time: 32603.692 seconds  ( 9.057 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 182  Total Elapsed Time: 32783.817 seconds  ( 9.107 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 183  Total Elapsed Time: 32963.946 seconds  ( 9.157 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 184  Total Elapsed Time: 33144.071 seconds  ( 9.207 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 185  Total Elapsed Time: 33324.224 seconds  ( 9.257 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 186  Total Elapsed Time: 33504.339 seconds  ( 9.307 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 187  Total Elapsed Time: 33684.498 seconds  ( 9.357 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 188  Total Elapsed Time: 33864.649 seconds  ( 9.407 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 189  Total Elapsed Time: 34044.763 seconds  ( 9.457 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 190  Total Elapsed Time: 34224.903 seconds  ( 9.507 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 191  Total Elapsed Time: 34405.065 seconds  ( 9.557 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 192  Total Elapsed Time: 34585.221 seconds  ( 9.607 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 193  Total Elapsed Time: 34765.340 seconds  ( 9.657 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 194  Total Elapsed Time: 34945.456 seconds  ( 9.707 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 195  Total Elapsed Time: 35125.588 seconds  ( 9.757 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 196  Total Elapsed Time: 35305.712 seconds  ( 9.807 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 197  Total Elapsed Time: 35485.827 seconds  ( 9.857 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 198  Total Elapsed Time: 35665.916 seconds  ( 9.907 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 199  Total Elapsed Time: 35846.072 seconds  ( 9.957 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 200  Total Elapsed Time: 36026.178 seconds  ( 10.007 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 201  Total Elapsed Time: 36206.306 seconds  ( 10.057 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 202  Total Elapsed Time: 36386.397 seconds  ( 10.107 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 203  Total Elapsed Time: 36566.504 seconds  ( 10.157 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 204  Total Elapsed Time: 36746.672 seconds  ( 10.207 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 205  Total Elapsed Time: 36926.780 seconds  ( 10.257 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 206  Total Elapsed Time: 37106.927 seconds  ( 10.307 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 207  Total Elapsed Time: 37287.076 seconds  ( 10.358 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 208  Total Elapsed Time: 37467.174 seconds  ( 10.408 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 209  Total Elapsed Time: 37647.267 seconds  ( 10.458 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 210  Total Elapsed Time: 37827.385 seconds  ( 10.508 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 211  Total Elapsed Time: 38007.511 seconds  ( 10.558 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 212  Total Elapsed Time: 38187.645 seconds  ( 10.608 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 213  Total Elapsed Time: 38367.752 seconds  ( 10.658 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 214  Total Elapsed Time: 38547.885 seconds  ( 10.708 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 215  Total Elapsed Time: 38728.041 seconds  ( 10.758 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 216  Total Elapsed Time: 38908.152 seconds  ( 10.808 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 217  Total Elapsed Time: 39088.281 seconds  ( 10.858 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 218  Total Elapsed Time: 39268.430 seconds  ( 10.908 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 219  Total Elapsed Time: 39448.560 seconds  ( 10.958 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 220  Total Elapsed Time: 39628.697 seconds  ( 11.008 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 221  Total Elapsed Time: 39808.812 seconds  ( 11.058 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 222  Total Elapsed Time: 39988.963 seconds  ( 11.108 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 223  Total Elapsed Time: 40169.071 seconds  ( 11.158 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 224  Total Elapsed Time: 40349.189 seconds  ( 11.208 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 225  Total Elapsed Time: 40529.286 seconds  ( 11.258 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 226  Total Elapsed Time: 40709.426 seconds  ( 11.308 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 227  Total Elapsed Time: 40889.563 seconds  ( 11.358 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 228  Total Elapsed Time: 41069.684 seconds  ( 11.408 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 229  Total Elapsed Time: 41249.836 seconds  ( 11.458 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 230  Total Elapsed Time: 41429.970 seconds  ( 11.508 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 231  Total Elapsed Time: 41610.140 seconds  ( 11.558 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 232  Total Elapsed Time: 41790.300 seconds  ( 11.608 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 233  Total Elapsed Time: 41970.425 seconds  ( 11.658 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 234  Total Elapsed Time: 42150.550 seconds  ( 11.708 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 235  Total Elapsed Time: 42330.694 seconds  ( 11.759 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 236  Total Elapsed Time: 42510.833 seconds  ( 11.809 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 237  Total Elapsed Time: 42690.975 seconds  ( 11.859 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 238  Total Elapsed Time: 42871.121 seconds  ( 11.909 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 239  Total Elapsed Time: 43051.211 seconds  ( 11.959 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 240  Total Elapsed Time: 43231.348 seconds  ( 12.009 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 241  Total Elapsed Time: 43411.483 seconds  ( 12.059 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 242  Total Elapsed Time: 43591.589 seconds  ( 12.109 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 243  Total Elapsed Time: 43771.691 seconds  ( 12.159 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 244  Total Elapsed Time: 43951.820 seconds  ( 12.209 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 245  Total Elapsed Time: 44131.970 seconds  ( 12.259 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 246  Total Elapsed Time: 44312.098 seconds  ( 12.309 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 247  Total Elapsed Time: 44492.204 seconds  ( 12.359 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 248  Total Elapsed Time: 44672.319 seconds  ( 12.409 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 249  Total Elapsed Time: 44852.452 seconds  ( 12.459 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 250  Total Elapsed Time: 45032.574 seconds  ( 12.509 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 251  Total Elapsed Time: 45212.691 seconds  ( 12.559 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 252  Total Elapsed Time: 45392.830 seconds  ( 12.609 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 253  Total Elapsed Time: 45572.963 seconds  ( 12.659 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 254  Total Elapsed Time: 45753.072 seconds  ( 12.709 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 255  Total Elapsed Time: 45933.227 seconds  ( 12.759 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 256  Total Elapsed Time: 46113.387 seconds  ( 12.809 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 257  Total Elapsed Time: 46293.539 seconds  ( 12.859 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 258  Total Elapsed Time: 46473.668 seconds  ( 12.909 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 259  Total Elapsed Time: 46653.821 seconds  ( 12.959 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 260  Total Elapsed Time: 46833.936 seconds  ( 13.009 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 261  Total Elapsed Time: 47014.037 seconds  ( 13.059 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 262  Total Elapsed Time: 47194.130 seconds  ( 13.109 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 263  Total Elapsed Time: 47374.220 seconds  ( 13.160 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 264  Total Elapsed Time: 47554.308 seconds  ( 13.210 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 265  Total Elapsed Time: 47734.450 seconds  ( 13.260 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 266  Total Elapsed Time: 47914.570 seconds  ( 13.310 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 267  Total Elapsed Time: 48094.671 seconds  ( 13.360 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 268  Total Elapsed Time: 48274.795 seconds  ( 13.410 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 269  Total Elapsed Time: 48454.916 seconds  ( 13.460 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 270  Total Elapsed Time: 48635.052 seconds  ( 13.510 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 271  Total Elapsed Time: 48815.140 seconds  ( 13.560 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 272  Total Elapsed Time: 48995.273 seconds  ( 13.610 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 273  Total Elapsed Time: 49175.430 seconds  ( 13.660 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 274  Total Elapsed Time: 49355.524 seconds  ( 13.710 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 275  Total Elapsed Time: 49535.621 seconds  ( 13.760 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 276  Total Elapsed Time: 49715.732 seconds  ( 13.810 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 277  Total Elapsed Time: 49895.862 seconds  ( 13.860 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 278  Total Elapsed Time: 50075.986 seconds  ( 13.910 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 279  Total Elapsed Time: 50256.128 seconds  ( 13.960 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 280  Total Elapsed Time: 50436.261 seconds  ( 14.010 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 281  Total Elapsed Time: 50616.394 seconds  ( 14.060 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 282  Total Elapsed Time: 50796.484 seconds  ( 14.110 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 283  Total Elapsed Time: 50976.610 seconds  ( 14.160 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 284  Total Elapsed Time: 51156.700 seconds  ( 14.210 hours )
+Running FFTv4: Passed  Test Speed:  2.48 * 10^09  bits / sec
+
+Iteration: 285  Total Elapsed Time: 51336.823 seconds  ( 14.260 hours )
+Running FFTv4: Passed  Test Speed:  2.47 * 10^09  bits / sec
+
+Iteration: 286  Total Elapsed Time: 51516.964 seconds  ( 14.310 hours

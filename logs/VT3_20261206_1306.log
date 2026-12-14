@@ -1,0 +1,1303 @@
+
+Checking processor/OS features...
+
+Required Features:
+    x64, ABM, BMI1, BMI2, ADX,
+    SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2,
+    AVX, FMA3, AVX2,
+    AVX512-(F/CD/VL/BW/DQ/IFMA/VBMI/VBMI2/GFNI)
+
+
+
+Reading Hardware Topology...
+
+Logical Cores:
+    0-11
+
+Physical Cores:
+    0-5
+
+NUMA Node 0:
+    0-11
+
+Scheduling Group 0:
+    0-11
+
+
+
+Component Stress Tester
+
+  1   Logical Cores:      12
+  2   Memory:             20.8 GiB  ( 1.74 GiB per thread )
+  3   NUMA Mode:          Local - Memory allocated from local thread.
+  4/5 Time Limit:         180 seconds per test / Run Forever
+  6   Stop on Error:      Enabled
+
+ 7/8  Enable All Tests / Disable All Tests
+ 9/10 Load/Save Configuration File
+
+  #  Tag   Test Name                   Mem/Thread  Component      CPU------Mem
+ 11  BKT   Basecase + Karatsuba          Disabled  Scalar Integer  -|--------
+ 12  BBP   BBP Digit Extraction          Disabled  AVX512 Float    |---------
+ 13  SFTv4 Small In-Cache FFTv4          Disabled  AVX512 Float    -|--------
+ 14  SNT   Small In-Cache N63            Disabled  AVX512 Integer  --|-------
+ 15  SVT   Small In-Cache VT3            Disabled  AVX512 Integer  --|-------
+ 16  FFTv4 Fast Fourier Transform (v4)   Disabled  AVX512 Float    ---------|
+ 17  N63   Classic NTT (v2)              Disabled  AVX512 Integer  -----|----
+ 18  VT3   Vector Transform (v3)         1.74 GiB  AVX512 Integer  ------|---
+
+  0   Start Stress-Testing!
+
+
+Allocating Memory...
+  Core   0:  1.74 GiB  node 0 (100%)
+  Core   1:  1.74 GiB  node 0 (100%)
+  Core   3:  1.74 GiB  node 0 (100%)
+  Core   4:  1.74 GiB  node 0 (100%)
+  Core   5:  1.74 GiB  node 0 (100%)
+  Core   6:  1.74 GiB  node 0 (100%)
+  Core   8:  1.74 GiB  node 0 (100%)
+  Core   9:  1.74 GiB  node 0 (100%)
+  Core  10:  1.74 GiB  node 0 (100%)
+  Core   7:  1.74 GiB  node 0 (100%)
+  Core   2:  1.74 GiB  node 0 (100%)
+  Core  11:  1.74 GiB  node 0 (100%)
+
+Iteration: 0  Total Elapsed Time: 4.540 seconds  ( 0.076 minutes )
+Running VT3: Passed  Test Speed:  5.7 * 10^09  bits / sec
+
+Iteration: 1  Total Elapsed Time: 185.802 seconds  ( 3.097 minutes )
+Running VT3: Passed  Test Speed:  5.71 * 10^09  bits / sec
+
+Iteration: 2  Total Elapsed Time: 367.252 seconds  ( 6.121 minutes )
+Running VT3: Passed  Test Speed:  5.71 * 10^09  bits / sec
+
+Iteration: 3  Total Elapsed Time: 549.095 seconds  ( 9.152 minutes )
+Running VT3: Passed  Test Speed:  5.71 * 10^09  bits / sec
+
+Iteration: 4  Total Elapsed Time: 730.302 seconds  ( 12.172 minutes )
+Running VT3: Passed  Test Speed:  5.72 * 10^09  bits / sec
+
+Iteration: 5  Total Elapsed Time: 911.943 seconds  ( 15.199 minutes )
+Running VT3: Passed  Test Speed:  5.7 * 10^09  bits / sec
+
+Iteration: 6  Total Elapsed Time: 1093.401 seconds  ( 18.223 minutes )
+Running VT3: Passed  Test Speed:  5.71 * 10^09  bits / sec
+
+Iteration: 7  Total Elapsed Time: 1275.018 seconds  ( 21.250 minutes )
+Running VT3: Passed  Test Speed:  5.71 * 10^09  bits / sec
+
+Iteration: 8  Total Elapsed Time: 1456.298 seconds  ( 24.272 minutes )
+Running VT3: Passed  Test Speed:  5.71 * 10^09  bits / sec
+
+Iteration: 9  Total Elapsed Time: 1637.770 seconds  ( 27.296 minutes )
+Running VT3: Passed  Test Speed:  5.71 * 10^09  bits / sec
+
+Iteration: 10  Total Elapsed Time: 1819.091 seconds  ( 30.318 minutes )
+Running VT3: Passed  Test Speed:  5.72 * 10^09  bits / sec
+
+Iteration: 11  Total Elapsed Time: 2000.623 seconds  ( 33.344 minutes )
+Running VT3: Passed  Test Speed:  5.72 * 10^09  bits / sec
+
+Iteration: 12  Total Elapsed Time: 2182.456 seconds  ( 36.374 minutes )
+Running VT3: Passed  Test Speed:  5.71 * 10^09  bits / sec
+
+Iteration: 13  Total Elapsed Time: 2364.072 seconds  ( 39.401 minutes )
+Running VT3: Passed  Test Speed:  5.7 * 10^09  bits / sec
+
+Iteration: 14  Total Elapsed Time: 2545.887 seconds  ( 42.431 minutes )
+Running VT3: Passed  Test Speed:  5.7 * 10^09  bits / sec
+
+Iteration: 15  Total Elapsed Time: 2727.594 seconds  ( 45.460 minutes )
+Running VT3: Passed  Test Speed:  5.72 * 10^09  bits / sec
+
+Iteration: 16  Total Elapsed Time: 2908.630 seconds  ( 48.477 minutes )
+Running VT3: Passed  Test Speed:  5.72 * 10^09  bits / sec
+
+Iteration: 17  Total Elapsed Time: 3089.769 seconds  ( 51.496 minutes )
+Running VT3: Passed  Test Speed:  5.63 * 10^09  bits / sec
+
+Iteration: 18  Total Elapsed Time: 3271.137 seconds  ( 54.519 minutes )
+Running VT3: Passed  Test Speed:  5.63 * 10^09  bits / sec
+
+Iteration: 19  Total Elapsed Time: 3453.025 seconds  ( 57.550 minutes )
+Running VT3: Passed  Test Speed:  5.6 * 10^09  bits / sec
+
+Iteration: 20  Total Elapsed Time: 3634.686 seconds  ( 60.578 minutes )
+Running VT3: Passed  Test Speed:  5.6 * 10^09  bits / sec
+
+Iteration: 21  Total Elapsed Time: 3815.845 seconds  ( 63.597 minutes )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 22  Total Elapsed Time: 3997.286 seconds  ( 66.621 minutes )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 23  Total Elapsed Time: 4178.937 seconds  ( 69.649 minutes )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 24  Total Elapsed Time: 4360.380 seconds  ( 72.673 minutes )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 25  Total Elapsed Time: 4542.206 seconds  ( 75.703 minutes )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 26  Total Elapsed Time: 4723.694 seconds  ( 78.728 minutes )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 27  Total Elapsed Time: 4905.040 seconds  ( 81.751 minutes )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 28  Total Elapsed Time: 5086.573 seconds  ( 84.776 minutes )
+Running VT3: Passed  Test Speed:  5.68 * 10^09  bits / sec
+
+Iteration: 29  Total Elapsed Time: 5268.204 seconds  ( 87.803 minutes )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 30  Total Elapsed Time: 5449.825 seconds  ( 90.830 minutes )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 31  Total Elapsed Time: 5631.178 seconds  ( 93.853 minutes )
+Running VT3: Passed  Test Speed:  5.61 * 10^09  bits / sec
+
+Iteration: 32  Total Elapsed Time: 5812.777 seconds  ( 96.880 minutes )
+Running VT3: Passed  Test Speed:  5.63 * 10^09  bits / sec
+
+Iteration: 33  Total Elapsed Time: 5994.251 seconds  ( 99.904 minutes )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 34  Total Elapsed Time: 6175.888 seconds  ( 102.931 minutes )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 35  Total Elapsed Time: 6357.406 seconds  ( 105.957 minutes )
+Running VT3: Passed  Test Speed:  5.39 * 10^09  bits / sec
+
+Iteration: 36  Total Elapsed Time: 6539.248 seconds  ( 108.987 minutes )
+Running VT3: Passed  Test Speed:  5.43 * 10^09  bits / sec
+
+Iteration: 37  Total Elapsed Time: 6720.796 seconds  ( 112.013 minutes )
+Running VT3: Passed  Test Speed:  5.43 * 10^09  bits / sec
+
+Iteration: 38  Total Elapsed Time: 6902.410 seconds  ( 115.040 minutes )
+Running VT3: Passed  Test Speed:  5.51 * 10^09  bits / sec
+
+Iteration: 39  Total Elapsed Time: 7083.609 seconds  ( 118.060 minutes )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 40  Total Elapsed Time: 7265.145 seconds  ( 2.018 hours )
+Running VT3: Passed  Test Speed:  5.6 * 10^09  bits / sec
+
+Iteration: 41  Total Elapsed Time: 7446.970 seconds  ( 2.069 hours )
+Running VT3: Passed  Test Speed:  5.62 * 10^09  bits / sec
+
+Iteration: 42  Total Elapsed Time: 7628.335 seconds  ( 2.119 hours )
+Running VT3: Passed  Test Speed:  5.61 * 10^09  bits / sec
+
+Iteration: 43  Total Elapsed Time: 7809.970 seconds  ( 2.169 hours )
+Running VT3: Passed  Test Speed:  5.59 * 10^09  bits / sec
+
+Iteration: 44  Total Elapsed Time: 7991.497 seconds  ( 2.220 hours )
+Running VT3: Passed  Test Speed:  5.68 * 10^09  bits / sec
+
+Iteration: 45  Total Elapsed Time: 8173.041 seconds  ( 2.270 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 46  Total Elapsed Time: 8354.602 seconds  ( 2.321 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 47  Total Elapsed Time: 8536.220 seconds  ( 2.371 hours )
+Running VT3: Passed  Test Speed:  5.65 * 10^09  bits / sec
+
+Iteration: 48  Total Elapsed Time: 8717.793 seconds  ( 2.422 hours )
+Running VT3: Passed  Test Speed:  5.54 * 10^09  bits / sec
+
+Iteration: 49  Total Elapsed Time: 8899.297 seconds  ( 2.472 hours )
+Running VT3: Passed  Test Speed:  5.47 * 10^09  bits / sec
+
+Iteration: 50  Total Elapsed Time: 9081.020 seconds  ( 2.523 hours )
+Running VT3: Passed  Test Speed:  5.69 * 10^09  bits / sec
+
+Iteration: 51  Total Elapsed Time: 9262.520 seconds  ( 2.573 hours )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 52  Total Elapsed Time: 9444.251 seconds  ( 2.623 hours )
+Running VT3: Passed  Test Speed:  5.63 * 10^09  bits / sec
+
+Iteration: 53  Total Elapsed Time: 9625.715 seconds  ( 2.674 hours )
+Running VT3: Passed  Test Speed:  5.57 * 10^09  bits / sec
+
+Iteration: 54  Total Elapsed Time: 9808.038 seconds  ( 2.724 hours )
+Running VT3: Passed  Test Speed:  5.66 * 10^09  bits / sec
+
+Iteration: 55  Total Elapsed Time: 9989.413 seconds  ( 2.775 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 56  Total Elapsed Time: 10170.915 seconds  ( 2.825 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 57  Total Elapsed Time: 10352.470 seconds  ( 2.876 hours )
+Running VT3: Passed  Test Speed:  5.77 * 10^09  bits / sec
+
+Iteration: 58  Total Elapsed Time: 10533.960 seconds  ( 2.926 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 59  Total Elapsed Time: 10715.550 seconds  ( 2.977 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 60  Total Elapsed Time: 10896.945 seconds  ( 3.027 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 61  Total Elapsed Time: 11078.723 seconds  ( 3.077 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 62  Total Elapsed Time: 11260.191 seconds  ( 3.128 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 63  Total Elapsed Time: 11441.527 seconds  ( 3.178 hours )
+Running VT3: Passed  Test Speed:  5.77 * 10^09  bits / sec
+
+Iteration: 64  Total Elapsed Time: 11623.132 seconds  ( 3.229 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 65  Total Elapsed Time: 11804.424 seconds  ( 3.279 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 66  Total Elapsed Time: 11986.078 seconds  ( 3.329 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 67  Total Elapsed Time: 12167.743 seconds  ( 3.380 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 68  Total Elapsed Time: 12349.082 seconds  ( 3.430 hours )
+Running VT3: Passed  Test Speed:  5.53 * 10^09  bits / sec
+
+Iteration: 69  Total Elapsed Time: 12530.728 seconds  ( 3.481 hours )
+Running VT3: Passed  Test Speed:  5.53 * 10^09  bits / sec
+
+Iteration: 70  Total Elapsed Time: 12712.176 seconds  ( 3.531 hours )
+Running VT3: Passed  Test Speed:  5.68 * 10^09  bits / sec
+
+Iteration: 71  Total Elapsed Time: 12893.496 seconds  ( 3.582 hours )
+Running VT3: Passed  Test Speed:  5.75 * 10^09  bits / sec
+
+Iteration: 72  Total Elapsed Time: 13074.930 seconds  ( 3.632 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 73  Total Elapsed Time: 13256.631 seconds  ( 3.682 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 74  Total Elapsed Time: 13438.103 seconds  ( 3.733 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 75  Total Elapsed Time: 13619.583 seconds  ( 3.783 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 76  Total Elapsed Time: 13800.960 seconds  ( 3.834 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 77  Total Elapsed Time: 13982.401 seconds  ( 3.884 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 78  Total Elapsed Time: 14164.102 seconds  ( 3.934 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 79  Total Elapsed Time: 14345.435 seconds  ( 3.985 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 80  Total Elapsed Time: 14526.698 seconds  ( 4.035 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 81  Total Elapsed Time: 14708.451 seconds  ( 4.086 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 82  Total Elapsed Time: 14890.280 seconds  ( 4.136 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 83  Total Elapsed Time: 15071.898 seconds  ( 4.187 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 84  Total Elapsed Time: 15253.726 seconds  ( 4.237 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 85  Total Elapsed Time: 15435.395 seconds  ( 4.288 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 86  Total Elapsed Time: 15617.100 seconds  ( 4.338 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 87  Total Elapsed Time: 15798.707 seconds  ( 4.389 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 88  Total Elapsed Time: 15980.066 seconds  ( 4.439 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 89  Total Elapsed Time: 16161.730 seconds  ( 4.489 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 90  Total Elapsed Time: 16343.191 seconds  ( 4.540 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 91  Total Elapsed Time: 16524.626 seconds  ( 4.590 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 92  Total Elapsed Time: 16705.906 seconds  ( 4.641 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 93  Total Elapsed Time: 16887.331 seconds  ( 4.691 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 94  Total Elapsed Time: 17068.734 seconds  ( 4.741 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 95  Total Elapsed Time: 17250.383 seconds  ( 4.792 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 96  Total Elapsed Time: 17432.075 seconds  ( 4.842 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 97  Total Elapsed Time: 17613.620 seconds  ( 4.893 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 98  Total Elapsed Time: 17795.178 seconds  ( 4.943 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 99  Total Elapsed Time: 17976.495 seconds  ( 4.993 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 100  Total Elapsed Time: 18158.006 seconds  ( 5.044 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 101  Total Elapsed Time: 18339.293 seconds  ( 5.094 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 102  Total Elapsed Time: 18520.717 seconds  ( 5.145 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 103  Total Elapsed Time: 18702.129 seconds  ( 5.195 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 104  Total Elapsed Time: 18883.428 seconds  ( 5.245 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 105  Total Elapsed Time: 19064.853 seconds  ( 5.296 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 106  Total Elapsed Time: 19246.386 seconds  ( 5.346 hours )
+Running VT3: Passed  Test Speed:  5.77 * 10^09  bits / sec
+
+Iteration: 107  Total Elapsed Time: 19428.194 seconds  ( 5.397 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 108  Total Elapsed Time: 19609.650 seconds  ( 5.447 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 109  Total Elapsed Time: 19791.343 seconds  ( 5.498 hours )
+Running VT3: Passed  Test Speed:  5.78 * 10^09  bits / sec
+
+Iteration: 110  Total Elapsed Time: 19972.621 seconds  ( 5.548 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 111  Total Elapsed Time: 20154.035 seconds  ( 5.598 hours )
+Running VT3: Passed  Test Speed:  5.77 * 10^09  bits / sec
+
+Iteration: 112  Total Elapsed Time: 20335.533 seconds  ( 5.649 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 113  Total Elapsed Time: 20516.900 seconds  ( 5.699 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 114  Total Elapsed Time: 20698.786 seconds  ( 5.750 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 115  Total Elapsed Time: 20880.362 seconds  ( 5.800 hours )
+Running VT3: Passed  Test Speed:  5.37 * 10^09  bits / sec
+
+Iteration: 116  Total Elapsed Time: 21061.720 seconds  ( 5.850 hours )
+Running VT3: Passed  Test Speed:  5.41 * 10^09  bits / sec
+
+Iteration: 117  Total Elapsed Time: 21243.247 seconds  ( 5.901 hours )
+Running VT3: Passed  Test Speed:  5.68 * 10^09  bits / sec
+
+Iteration: 118  Total Elapsed Time: 21424.820 seconds  ( 5.951 hours )
+Running VT3: Passed  Test Speed:  5.44 * 10^09  bits / sec
+
+Iteration: 119  Total Elapsed Time: 21606.503 seconds  ( 6.002 hours )
+Running VT3: Passed  Test Speed:  5.3 * 10^09  bits / sec
+
+Iteration: 120  Total Elapsed Time: 21788.042 seconds  ( 6.052 hours )
+Running VT3: Passed  Test Speed:  5.29 * 10^09  bits / sec
+
+Iteration: 121  Total Elapsed Time: 21969.742 seconds  ( 6.103 hours )
+Running VT3: Passed  Test Speed:  5.31 * 10^09  bits / sec
+
+Iteration: 122  Total Elapsed Time: 22151.089 seconds  ( 6.153 hours )
+Running VT3: Passed  Test Speed:  5.35 * 10^09  bits / sec
+
+Iteration: 123  Total Elapsed Time: 22332.927 seconds  ( 6.204 hours )
+Running VT3: Passed  Test Speed:  5.4 * 10^09  bits / sec
+
+Iteration: 124  Total Elapsed Time: 22514.702 seconds  ( 6.254 hours )
+Running VT3: Passed  Test Speed:  5.4 * 10^09  bits / sec
+
+Iteration: 125  Total Elapsed Time: 22696.250 seconds  ( 6.305 hours )
+Running VT3: Passed  Test Speed:  5.38 * 10^09  bits / sec
+
+Iteration: 126  Total Elapsed Time: 22877.441 seconds  ( 6.355 hours )
+Running VT3: Passed  Test Speed:  5.38 * 10^09  bits / sec
+
+Iteration: 127  Total Elapsed Time: 23059.196 seconds  ( 6.405 hours )
+Running VT3: Passed  Test Speed:  5.44 * 10^09  bits / sec
+
+Iteration: 128  Total Elapsed Time: 23240.434 seconds  ( 6.456 hours )
+Running VT3: Passed  Test Speed:  5.41 * 10^09  bits / sec
+
+Iteration: 129  Total Elapsed Time: 23422.345 seconds  ( 6.506 hours )
+Running VT3: Passed  Test Speed:  5.28 * 10^09  bits / sec
+
+Iteration: 130  Total Elapsed Time: 23603.789 seconds  ( 6.557 hours )
+Running VT3: Passed  Test Speed:  5.3 * 10^09  bits / sec
+
+Iteration: 131  Total Elapsed Time: 23785.629 seconds  ( 6.607 hours )
+Running VT3: Passed  Test Speed:  5.31 * 10^09  bits / sec
+
+Iteration: 132  Total Elapsed Time: 23967.304 seconds  ( 6.658 hours )
+Running VT3: Passed  Test Speed:  5.3 * 10^09  bits / sec
+
+Iteration: 133  Total Elapsed Time: 24148.701 seconds  ( 6.708 hours )
+Running VT3: Passed  Test Speed:  5.3 * 10^09  bits / sec
+
+Iteration: 134  Total Elapsed Time: 24330.244 seconds  ( 6.758 hours )
+Running VT3: Passed  Test Speed:  5.3 * 10^09  bits / sec
+
+Iteration: 135  Total Elapsed Time: 24511.712 seconds  ( 6.809 hours )
+Running VT3: Passed  Test Speed:  5.31 * 10^09  bits / sec
+
+Iteration: 136  Total Elapsed Time: 24693.164 seconds  ( 6.859 hours )
+Running VT3: Passed  Test Speed:  5.29 * 10^09  bits / sec
+
+Iteration: 137  Total Elapsed Time: 24874.683 seconds  ( 6.910 hours )
+Running VT3: Passed  Test Speed:  5.32 * 10^09  bits / sec
+
+Iteration: 138  Total Elapsed Time: 25056.216 seconds  ( 6.960 hours )
+Running VT3: Passed  Test Speed:  5.44 * 10^09  bits / sec
+
+Iteration: 139  Total Elapsed Time: 25238.175 seconds  ( 7.011 hours )
+Running VT3: Passed  Test Speed:  5.43 * 10^09  bits / sec
+
+Iteration: 140  Total Elapsed Time: 25420.059 seconds  ( 7.061 hours )
+Running VT3: Passed  Test Speed:  5.44 * 10^09  bits / sec
+
+Iteration: 141  Total Elapsed Time: 25601.655 seconds  ( 7.112 hours )
+Running VT3: Passed  Test Speed:  5.37 * 10^09  bits / sec
+
+Iteration: 142  Total Elapsed Time: 25783.098 seconds  ( 7.162 hours )
+Running VT3: Passed  Test Speed:  5.32 * 10^09  bits / sec
+
+Iteration: 143  Total Elapsed Time: 25964.922 seconds  ( 7.212 hours )
+Running VT3: Passed  Test Speed:  5.63 * 10^09  bits / sec
+
+Iteration: 144  Total Elapsed Time: 26146.626 seconds  ( 7.263 hours )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 145  Total Elapsed Time: 26328.314 seconds  ( 7.313 hours )
+Running VT3: Passed  Test Speed:  5.66 * 10^09  bits / sec
+
+Iteration: 146  Total Elapsed Time: 26509.849 seconds  ( 7.364 hours )
+Running VT3: Passed  Test Speed:  5.66 * 10^09  bits / sec
+
+Iteration: 147  Total Elapsed Time: 26691.269 seconds  ( 7.414 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 148  Total Elapsed Time: 26872.672 seconds  ( 7.465 hours )
+Running VT3: Passed  Test Speed:  5.76 * 10^09  bits / sec
+
+Iteration: 149  Total Elapsed Time: 27054.294 seconds  ( 7.515 hours )
+Running VT3: Passed  Test Speed:  5.68 * 10^09  bits / sec
+
+Iteration: 150  Total Elapsed Time: 27235.786 seconds  ( 7.565 hours )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 151  Total Elapsed Time: 27417.349 seconds  ( 7.616 hours )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 152  Total Elapsed Time: 27599.157 seconds  ( 7.666 hours )
+Running VT3: Passed  Test Speed:  5.68 * 10^09  bits / sec
+
+Iteration: 153  Total Elapsed Time: 27780.654 seconds  ( 7.717 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 154  Total Elapsed Time: 27962.264 seconds  ( 7.767 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 155  Total Elapsed Time: 28143.558 seconds  ( 7.818 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 156  Total Elapsed Time: 28325.151 seconds  ( 7.868 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 157  Total Elapsed Time: 28506.637 seconds  ( 7.919 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 158  Total Elapsed Time: 28687.975 seconds  ( 7.969 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 159  Total Elapsed Time: 28869.382 seconds  ( 8.019 hours )
+Running VT3: Passed  Test Speed:  5.66 * 10^09  bits / sec
+
+Iteration: 160  Total Elapsed Time: 29050.999 seconds  ( 8.070 hours )
+Running VT3: Passed  Test Speed:  5.65 * 10^09  bits / sec
+
+Iteration: 161  Total Elapsed Time: 29232.275 seconds  ( 8.120 hours )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 162  Total Elapsed Time: 29413.621 seconds  ( 8.170 hours )
+Running VT3: Passed  Test Speed:  5.52 * 10^09  bits / sec
+
+Iteration: 163  Total Elapsed Time: 29595.265 seconds  ( 8.221 hours )
+Running VT3: Passed  Test Speed:  5.6 * 10^09  bits / sec
+
+Iteration: 164  Total Elapsed Time: 29777.055 seconds  ( 8.271 hours )
+Running VT3: Passed  Test Speed:  5.57 * 10^09  bits / sec
+
+Iteration: 165  Total Elapsed Time: 29958.420 seconds  ( 8.322 hours )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 166  Total Elapsed Time: 30140.095 seconds  ( 8.372 hours )
+Running VT3: Passed  Test Speed:  5.66 * 10^09  bits / sec
+
+Iteration: 167  Total Elapsed Time: 30321.580 seconds  ( 8.423 hours )
+Running VT3: Passed  Test Speed:  5.48 * 10^09  bits / sec
+
+Iteration: 168  Total Elapsed Time: 30503.165 seconds  ( 8.473 hours )
+Running VT3: Passed  Test Speed:  5.54 * 10^09  bits / sec
+
+Iteration: 169  Total Elapsed Time: 30684.634 seconds  ( 8.524 hours )
+Running VT3: Passed  Test Speed:  5.65 * 10^09  bits / sec
+
+Iteration: 170  Total Elapsed Time: 30866.304 seconds  ( 8.574 hours )
+Running VT3: Passed  Test Speed:  5.55 * 10^09  bits / sec
+
+Iteration: 171  Total Elapsed Time: 31047.846 seconds  ( 8.624 hours )
+Running VT3: Passed  Test Speed:  5.61 * 10^09  bits / sec
+
+Iteration: 172  Total Elapsed Time: 31229.306 seconds  ( 8.675 hours )
+Running VT3: Passed  Test Speed:  5.57 * 10^09  bits / sec
+
+Iteration: 173  Total Elapsed Time: 31411.038 seconds  ( 8.725 hours )
+Running VT3: Passed  Test Speed:  5.29 * 10^09  bits / sec
+
+Iteration: 174  Total Elapsed Time: 31592.845 seconds  ( 8.776 hours )
+Running VT3: Passed  Test Speed:  5.66 * 10^09  bits / sec
+
+Iteration: 175  Total Elapsed Time: 31774.430 seconds  ( 8.826 hours )
+Running VT3: Passed  Test Speed:  5.53 * 10^09  bits / sec
+
+Iteration: 176  Total Elapsed Time: 31956.163 seconds  ( 8.877 hours )
+Running VT3: Passed  Test Speed:  5.53 * 10^09  bits / sec
+
+Iteration: 177  Total Elapsed Time: 32137.399 seconds  ( 8.927 hours )
+Running VT3: Passed  Test Speed:  5.51 * 10^09  bits / sec
+
+Iteration: 178  Total Elapsed Time: 32319.142 seconds  ( 8.978 hours )
+Running VT3: Passed  Test Speed:  5.52 * 10^09  bits / sec
+
+Iteration: 179  Total Elapsed Time: 32500.704 seconds  ( 9.028 hours )
+Running VT3: Passed  Test Speed:  5.57 * 10^09  bits / sec
+
+Iteration: 180  Total Elapsed Time: 32682.237 seconds  ( 9.078 hours )
+Running VT3: Passed  Test Speed:  5.66 * 10^09  bits / sec
+
+Iteration: 181  Total Elapsed Time: 32863.632 seconds  ( 9.129 hours )
+Running VT3: Passed  Test Speed:  5.77 * 10^09  bits / sec
+
+Iteration: 182  Total Elapsed Time: 33045.008 seconds  ( 9.179 hours )
+Running VT3: Passed  Test Speed:  5.77 * 10^09  bits / sec
+
+Iteration: 183  Total Elapsed Time: 33226.699 seconds  ( 9.230 hours )
+Running VT3: Passed  Test Speed:  5.76 * 10^09  bits / sec
+
+Iteration: 184  Total Elapsed Time: 33408.361 seconds  ( 9.280 hours )
+Running VT3: Passed  Test Speed:  5.68 * 10^09  bits / sec
+
+Iteration: 185  Total Elapsed Time: 33590.061 seconds  ( 9.331 hours )
+Running VT3: Passed  Test Speed:  5.74 * 10^09  bits / sec
+
+Iteration: 186  Total Elapsed Time: 33771.772 seconds  ( 9.381 hours )
+Running VT3: Passed  Test Speed:  5.55 * 10^09  bits / sec
+
+Iteration: 187  Total Elapsed Time: 33953.440 seconds  ( 9.432 hours )
+Running VT3: Passed  Test Speed:  5.4 * 10^09  bits / sec
+
+Iteration: 188  Total Elapsed Time: 34135.084 seconds  ( 9.482 hours )
+Running VT3: Passed  Test Speed:  5.49 * 10^09  bits / sec
+
+Iteration: 189  Total Elapsed Time: 34316.596 seconds  ( 9.532 hours )
+Running VT3: Passed  Test Speed:  5.66 * 10^09  bits / sec
+
+Iteration: 190  Total Elapsed Time: 34498.113 seconds  ( 9.583 hours )
+Running VT3: Passed  Test Speed:  5.52 * 10^09  bits / sec
+
+Iteration: 191  Total Elapsed Time: 34679.746 seconds  ( 9.633 hours )
+Running VT3: Passed  Test Speed:  5.32 * 10^09  bits / sec
+
+Iteration: 192  Total Elapsed Time: 34860.954 seconds  ( 9.684 hours )
+Running VT3: Passed  Test Speed:  5.5 * 10^09  bits / sec
+
+Iteration: 193  Total Elapsed Time: 35042.434 seconds  ( 9.734 hours )
+Running VT3: Passed  Test Speed:  5.5 * 10^09  bits / sec
+
+Iteration: 194  Total Elapsed Time: 35223.875 seconds  ( 9.784 hours )
+Running VT3: Passed  Test Speed:  5.5 * 10^09  bits / sec
+
+Iteration: 195  Total Elapsed Time: 35405.744 seconds  ( 9.835 hours )
+Running VT3: Passed  Test Speed:  5.68 * 10^09  bits / sec
+
+Iteration: 196  Total Elapsed Time: 35587.086 seconds  ( 9.885 hours )
+Running VT3: Passed  Test Speed:  5.62 * 10^09  bits / sec
+
+Iteration: 197  Total Elapsed Time: 35768.485 seconds  ( 9.936 hours )
+Running VT3: Passed  Test Speed:  5.54 * 10^09  bits / sec
+
+Iteration: 198  Total Elapsed Time: 35949.964 seconds  ( 9.986 hours )
+Running VT3: Passed  Test Speed:  5.57 * 10^09  bits / sec
+
+Iteration: 199  Total Elapsed Time: 36131.731 seconds  ( 10.037 hours )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 200  Total Elapsed Time: 36313.256 seconds  ( 10.087 hours )
+Running VT3: Passed  Test Speed:  5.7 * 10^09  bits / sec
+
+Iteration: 201  Total Elapsed Time: 36494.461 seconds  ( 10.137 hours )
+Running VT3: Passed  Test Speed:  5.71 * 10^09  bits / sec
+
+Iteration: 202  Total Elapsed Time: 36676.296 seconds  ( 10.188 hours )
+Running VT3: Passed  Test Speed:  5.49 * 10^09  bits / sec
+
+Iteration: 203  Total Elapsed Time: 36857.941 seconds  ( 10.238 hours )
+Running VT3: Passed  Test Speed:  5.61 * 10^09  bits / sec
+
+Iteration: 204  Total Elapsed Time: 37039.577 seconds  ( 10.289 hours )
+Running VT3: Passed  Test Speed:  5.68 * 10^09  bits / sec
+
+Iteration: 205  Total Elapsed Time: 37221.093 seconds  ( 10.339 hours )
+Running VT3: Passed  Test Speed:  5.57 * 10^09  bits / sec
+
+Iteration: 206  Total Elapsed Time: 37402.943 seconds  ( 10.390 hours )
+Running VT3: Passed  Test Speed:  5.6 * 10^09  bits / sec
+
+Iteration: 207  Total Elapsed Time: 37584.566 seconds  ( 10.440 hours )
+Running VT3: Passed  Test Speed:  5.62 * 10^09  bits / sec
+
+Iteration: 208  Total Elapsed Time: 37766.132 seconds  ( 10.491 hours )
+Running VT3: Passed  Test Speed:  5.62 * 10^09  bits / sec
+
+Iteration: 209  Total Elapsed Time: 37947.522 seconds  ( 10.541 hours )
+Running VT3: Passed  Test Speed:  5.7 * 10^09  bits / sec
+
+Iteration: 210  Total Elapsed Time: 38129.024 seconds  ( 10.591 hours )
+Running VT3: Passed  Test Speed:  5.64 * 10^09  bits / sec
+
+Iteration: 211  Total Elapsed Time: 38310.634 seconds  ( 10.642 hours )
+Running VT3: Passed  Test Speed:  5.48 * 10^09  bits / sec
+
+Iteration: 212  Total Elapsed Time: 38492.153 seconds  ( 10.692 hours )
+Running VT3: Passed  Test Speed:  5.54 * 10^09  bits / sec
+
+Iteration: 213  Total Elapsed Time: 38673.816 seconds  ( 10.743 hours )
+Running VT3: Passed  Test Speed:  5.54 * 10^09  bits / sec
+
+Iteration: 214  Total Elapsed Time: 38855.076 seconds  ( 10.793 hours )
+Running VT3: Passed  Test Speed:  5.51 * 10^09  bits / sec
+
+Iteration: 215  Total Elapsed Time: 39036.909 seconds  ( 10.844 hours )
+Running VT3: Passed  Test Speed:  5.39 * 10^09  bits / sec
+
+Iteration: 216  Total Elapsed Time: 39218.590 seconds  ( 10.894 hours )
+Running VT3: Passed  Test Speed:  5.46 * 10^09  bits / sec
+
+Iteration: 217  Total Elapsed Time: 39400.243 seconds  ( 10.945 hours )
+Running VT3: Passed  Test Speed:  5.29 * 10^09  bits / sec
+
+Iteration: 218  Total Elapsed Time: 39581.952 seconds  ( 10.995 hours )
+Running VT3: Passed  Test Speed:  5.34 * 10^09  bits / sec
+
+Iteration: 219  Total Elapsed Time: 39763.545 seconds  ( 11.045 hours )
+Running VT3: Passed  Test Speed:  5.31 * 10^09  bits / sec
+
+Iteration: 220  Total Elapsed Time: 39945.358 seconds  ( 11.096 hours )
+Running VT3: Passed  Test Speed:  5.32 * 10^09  bits / sec
+
+Iteration: 221  Total Elapsed Time: 40126.990 seconds  ( 11.146 hours )
+Running VT3: Passed  Test Speed:  5.4 * 10^09  bits / sec
+
+Iteration: 222  Total Elapsed Time: 40308.565 seconds  ( 11.197 hours )
+Running VT3: Passed  Test Speed:  5.44 * 10^09  bits / sec
+
+Iteration: 223  Total Elapsed Time: 40490.541 seconds  ( 11.247 hours )
+Running VT3: Passed  Test Speed:  5.48 * 10^09  bits / sec
+
+Iteration: 224  Total Elapsed Time: 40672.339 seconds  ( 11.298 hours )
+Running VT3: Passed  Test Speed:  5.46 * 10^09  bits / sec
+
+Iteration: 225  Total Elapsed Time: 40853.839 seconds  ( 11.348 hours )
+Running VT3: Passed  Test Speed:  5.39 * 10^09  bits / sec
+
+Iteration: 226  Total Elapsed Time: 41035.366 seconds  ( 11.399 hours )
+Running VT3: Passed  Test Speed:  5.46 * 10^09  bits / sec
+
+Iteration: 227  Total Elapsed Time: 41217.226 seconds  ( 11.449 hours )
+Running VT3: Passed  Test Speed:  5.52 * 10^09  bits / sec
+
+Iteration: 228  Total Elapsed Time: 41398.709 seconds  ( 11.500 hours )
+Running VT3: Passed  Test Speed:  5.48 * 10^09  bits / sec
+
+Iteration: 229  Total Elapsed Time: 41580.189 seconds  ( 11.550 hours )
+Running VT3: Passed  Test Speed:  5.4 * 10^09  bits / sec
+
+Iteration: 230  Total Elapsed Time: 41761.737 seconds  ( 11.600 hours )
+Running VT3: Passed  Test Speed:  5.38 * 10^09  bits / sec
+
+Iteration: 231  Total Elapsed Time: 41943.408 seconds  ( 11.651 hours )
+Running VT3: Passed  Test Speed:  5.43 * 10^09  bits / sec
+
+Iteration: 232  Total Elapsed Time: 42124.969 seconds  ( 11.701 hours )
+Running VT3: Passed  Test Speed:  5.43 * 10^09  bits / sec
+
+Iteration: 233  Total Elapsed Time: 42306.800 seconds  ( 11.752 hours )
+Running VT3: Passed  Test Speed:  5.45 * 10^09  bits / sec
+
+Iteration: 234  Total Elapsed Time: 42488.841 seconds  ( 11.802 hours )
+Running VT3: Passed  Test Speed:  5.37 * 10^09  bits / sec
+
+Iteration: 235  Total Elapsed Time: 42670.293 seconds  ( 11.853 hours )
+Running VT3: Passed  Test Speed:  5.4 * 10^09  bits / sec
+
+Iteration: 236  Total Elapsed Time: 42851.823 seconds  ( 11.903 hours )
+Running VT3: Passed  Test Speed:  5.56 * 10^09  bits / sec
+
+Iteration: 237  Total Elapsed Time: 43033.379 seconds  ( 11.954 hours )
+Running VT3: Passed  Test Speed:  5.63 * 10^09  bits / sec
+
+Iteration: 238  Total Elapsed Time: 43214.827 seconds  ( 12.004 hours )
+Running VT3: Passed  Test Speed:  5.62 * 10^09  bits / sec
+
+Iteration: 239  Total Elapsed Time: 43396.150 seconds  ( 12.054 hours )
+Running VT3: Passed  Test Speed:  5.52 * 10^09  bits / sec
+
+Iteration: 240  Total Elapsed Time: 43577.818 seconds  ( 12.105 hours )
+Running VT3: Passed  Test Speed:  5.54 * 10^09  bits / sec
+
+Iteration: 241  Total Elapsed Time: 43759.405 seconds  ( 12.155 hours )
+Running VT3: Passed  Test Speed:  5.56 * 10^09  bits / sec
+
+Iteration: 242  Total Elapsed Time: 43940.828 seconds  ( 12.206 hours )
+Running VT3: Passed  Test Speed:  5.36 * 10^09  bits / sec
+
+Iteration: 243  Total Elapsed Time: 44122.486 seconds  ( 12.256 hours )
+Running VT3: Passed  Test Speed:  5.36 * 10^09  bits / sec
+
+Iteration: 244  Total Elapsed Time: 44303.994 seconds  ( 12.307 hours )
+Running VT3: Passed  Test Speed:  5.42 * 10^09  bits / sec
+
+Iteration: 245  Total Elapsed Time: 44485.131 seconds  ( 12.357 hours )
+Running VT3: Passed  Test Speed:  5.42 * 10^09  bits / sec
+
+Iteration: 246  Total Elapsed Time: 44666.246 seconds  ( 12.407 hours )
+Running VT3: Passed  Test Speed:  5.28 * 10^09  bits / sec
+
+Iteration: 247  Total Elapsed Time: 44847.868 seconds  ( 12.458 hours )
+Running VT3: Passed  Test Speed:  5.26 * 10^09  bits / sec
+
+Iteration: 248  Total Elapsed Time: 45029.154 seconds  ( 12.508 hours )
+Running VT3: Passed  Test Speed:  5.3 * 10^09  bits / sec
+
+Iteration: 249  Total Elapsed Time: 45210.667 seconds  ( 12.559 hours )
+Running VT3: Passed  Test Speed:  5.13 * 10^09  bits / sec
+
+Iteration: 250  Total Elapsed Time: 45392.358 seconds  ( 12.609 hours )
+Running VT3: Passed  Test Speed:  5.17 * 10^09  bits / sec
+
+Iteration: 251  Total Elapsed Time: 45573.820 seconds  ( 12.659 hours )
+Running VT3: Passed  Test Speed:  5.25 * 10^09  bits / sec
+
+Iteration: 252  Total Elapsed Time: 45755.583 seconds  ( 12.710 hours )
+Running VT3: Passed  Test Speed:  5.24 * 10^09  bits / sec
+
+Iteration: 253  Total Elapsed Time: 45936.865 seconds  ( 12.760 hours )
+Running VT3: Passed  Test Speed:  5.24 * 10^09  bits / sec
+
+Iteration: 254  Total Elapsed Time: 46118.589 seconds  ( 12.811 hours )
+Running VT3: Passed  Test Speed:  5.2 * 10^09  bits / sec
+
+Iteration: 255  Total Elapsed Time: 46300.538 seconds  ( 12.861 hours )
+Running VT3: Passed  Test Speed:  5.2 * 10^09  bits / sec
+
+Iteration: 256  Total Elapsed Time: 46482.283 seconds  ( 12.912 hours )
+Running VT3: Passed  Test Speed:  5.28 * 10^09  bits / sec
+
+Iteration: 257  Total Elapsed Time: 46663.825 seconds  ( 12.962 hours )
+Running VT3: Passed  Test Speed:  5.22 * 10^09  bits / sec
+
+Iteration: 258  Total Elapsed Time: 46845.369 seconds  ( 13.013 hours )
+Running VT3: Passed  Test Speed:  5.3 * 10^09  bits / sec
+
+Iteration: 259  Total Elapsed Time: 47026.866 seconds  ( 13.063 hours )
+Running VT3: Passed  Test Speed:  5.27 * 10^09  bits / sec
+
+Iteration: 260  Total Elapsed Time: 47208.242 seconds  ( 13.113 hours )
+Running VT3: Passed  Test Speed:  5.32 * 10^09  bits / sec
+
+Iteration: 261  Total Elapsed Time: 47389.770 seconds  ( 13.164 hours )
+Running VT3: Passed  Test Speed:  5.26 * 10^09  bits / sec
+
+Iteration: 262  Total Elapsed Time: 47571.722 seconds  ( 13.214 hours )
+Running VT3: Passed  Test Speed:  5.3 * 10^09  bits / sec
+
+Iteration: 263  Total Elapsed Time: 47753.273 seconds  ( 13.265 hours )
+Running VT3: Passed  Test Speed:  5.29 * 10^09  bits / sec
+
+Iteration: 264  Total Elapsed Time: 47934.946 seconds  ( 13.315 hours )
+Running VT3: Passed  Test Speed:  5.29 * 10^09  bits / sec
+
+Iteration: 265  Total Elapsed Time: 48116.434 seconds  ( 13.366 hours )
+Running VT3: Passed  Test Speed:  5.36 * 10^09  bits / sec
+
+Iteration: 266  Total Elapsed Time: 48297.861 seconds  ( 13.416 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 267  Total Elapsed Time: 48479.372 seconds  ( 13.466 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 268  Total Elapsed Time: 48660.756 seconds  ( 13.517 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 269  Total Elapsed Time: 48842.010 seconds  ( 13.567 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 270  Total Elapsed Time: 49023.689 seconds  ( 13.618 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 271  Total Elapsed Time: 49204.898 seconds  ( 13.668 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 272  Total Elapsed Time: 49386.564 seconds  ( 13.718 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 273  Total Elapsed Time: 49568.180 seconds  ( 13.769 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 274  Total Elapsed Time: 49750.054 seconds  ( 13.819 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 275  Total Elapsed Time: 49931.865 seconds  ( 13.870 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 276  Total Elapsed Time: 50113.412 seconds  ( 13.920 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 277  Total Elapsed Time: 50295.169 seconds  ( 13.971 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 278  Total Elapsed Time: 50476.765 seconds  ( 14.021 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 279  Total Elapsed Time: 50658.486 seconds  ( 14.072 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 280  Total Elapsed Time: 50840.157 seconds  ( 14.122 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 281  Total Elapsed Time: 51021.548 seconds  ( 14.173 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 282  Total Elapsed Time: 51203.188 seconds  ( 14.223 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 283  Total Elapsed Time: 51384.976 seconds  ( 14.274 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 284  Total Elapsed Time: 51566.380 seconds  ( 14.324 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 285  Total Elapsed Time: 51748.195 seconds  ( 14.374 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 286  Total Elapsed Time: 51929.643 seconds  ( 14.425 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 287  Total Elapsed Time: 52111.346 seconds  ( 14.475 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 288  Total Elapsed Time: 52292.798 seconds  ( 14.526 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 289  Total Elapsed Time: 52474.171 seconds  ( 14.576 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 290  Total Elapsed Time: 52655.830 seconds  ( 14.627 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 291  Total Elapsed Time: 52837.355 seconds  ( 14.677 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 292  Total Elapsed Time: 53018.692 seconds  ( 14.727 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 293  Total Elapsed Time: 53200.379 seconds  ( 14.778 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 294  Total Elapsed Time: 53381.731 seconds  ( 14.828 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 295  Total Elapsed Time: 53563.178 seconds  ( 14.879 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 296  Total Elapsed Time: 53745.105 seconds  ( 14.929 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 297  Total Elapsed Time: 53926.348 seconds  ( 14.980 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 298  Total Elapsed Time: 54107.771 seconds  ( 15.030 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 299  Total Elapsed Time: 54289.612 seconds  ( 15.080 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 300  Total Elapsed Time: 54471.128 seconds  ( 15.131 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 301  Total Elapsed Time: 54653.112 seconds  ( 15.181 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 302  Total Elapsed Time: 54834.806 seconds  ( 15.232 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 303  Total Elapsed Time: 55016.473 seconds  ( 15.282 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 304  Total Elapsed Time: 55197.833 seconds  ( 15.333 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 305  Total Elapsed Time: 55379.400 seconds  ( 15.383 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 306  Total Elapsed Time: 55561.075 seconds  ( 15.434 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 307  Total Elapsed Time: 55742.551 seconds  ( 15.484 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 308  Total Elapsed Time: 55923.806 seconds  ( 15.534 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 309  Total Elapsed Time: 56105.380 seconds  ( 15.585 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 310  Total Elapsed Time: 56286.876 seconds  ( 15.635 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 311  Total Elapsed Time: 56468.553 seconds  ( 15.686 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 312  Total Elapsed Time: 56650.033 seconds  ( 15.736 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 313  Total Elapsed Time: 56831.417 seconds  ( 15.787 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 314  Total Elapsed Time: 57012.870 seconds  ( 15.837 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 315  Total Elapsed Time: 57194.590 seconds  ( 15.887 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 316  Total Elapsed Time: 57376.256 seconds  ( 15.938 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 317  Total Elapsed Time: 57557.780 seconds  ( 15.988 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 318  Total Elapsed Time: 57739.386 seconds  ( 16.039 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 319  Total Elapsed Time: 57920.721 seconds  ( 16.089 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 320  Total Elapsed Time: 58102.314 seconds  ( 16.140 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 321  Total Elapsed Time: 58283.971 seconds  ( 16.190 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 322  Total Elapsed Time: 58465.444 seconds  ( 16.240 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 323  Total Elapsed Time: 58647.279 seconds  ( 16.291 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 324  Total Elapsed Time: 58828.988 seconds  ( 16.341 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 325  Total Elapsed Time: 59010.435 seconds  ( 16.392 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 326  Total Elapsed Time: 59192.299 seconds  ( 16.442 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 327  Total Elapsed Time: 59373.544 seconds  ( 16.493 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 328  Total Elapsed Time: 59555.002 seconds  ( 16.543 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 329  Total Elapsed Time: 59736.626 seconds  ( 16.594 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 330  Total Elapsed Time: 59918.138 seconds  ( 16.644 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 331  Total Elapsed Time: 60099.942 seconds  ( 16.694 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 332  Total Elapsed Time: 60281.389 seconds  ( 16.745 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 333  Total Elapsed Time: 60462.987 seconds  ( 16.795 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 334  Total Elapsed Time: 60644.453 seconds  ( 16.846 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 335  Total Elapsed Time: 60825.946 seconds  ( 16.896 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 336  Total Elapsed Time: 61007.439 seconds  ( 16.947 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 337  Total Elapsed Time: 61189.162 seconds  ( 16.997 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 338  Total Elapsed Time: 61370.625 seconds  ( 17.047 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 339  Total Elapsed Time: 61552.036 seconds  ( 17.098 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 340  Total Elapsed Time: 61733.838 seconds  ( 17.148 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 341  Total Elapsed Time: 61915.391 seconds  ( 17.199 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 342  Total Elapsed Time: 62096.631 seconds  ( 17.249 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 343  Total Elapsed Time: 62277.832 seconds  ( 17.299 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 344  Total Elapsed Time: 62459.582 seconds  ( 17.350 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 345  Total Elapsed Time: 62641.135 seconds  ( 17.400 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 346  Total Elapsed Time: 62822.838 seconds  ( 17.451 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 347  Total Elapsed Time: 63004.053 seconds  ( 17.501 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 348  Total Elapsed Time: 63185.610 seconds  ( 17.552 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 349  Total Elapsed Time: 63367.106 seconds  ( 17.602 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 350  Total Elapsed Time: 63548.878 seconds  ( 17.652 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 351  Total Elapsed Time: 63730.801 seconds  ( 17.703 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 352  Total Elapsed Time: 63912.002 seconds  ( 17.753 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 353  Total Elapsed Time: 64093.239 seconds  ( 17.804 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 354  Total Elapsed Time: 64274.666 seconds  ( 17.854 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 355  Total Elapsed Time: 64456.062 seconds  ( 17.904 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 356  Total Elapsed Time: 64637.513 seconds  ( 17.955 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 357  Total Elapsed Time: 64819.251 seconds  ( 18.005 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 358  Total Elapsed Time: 65000.516 seconds  ( 18.056 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 359  Total Elapsed Time: 65182.324 seconds  ( 18.106 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 360  Total Elapsed Time: 65364.013 seconds  ( 18.157 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 361  Total Elapsed Time: 65545.509 seconds  ( 18.207 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 362  Total Elapsed Time: 65727.180 seconds  ( 18.258 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 363  Total Elapsed Time: 65908.923 seconds  ( 18.308 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 364  Total Elapsed Time: 66090.749 seconds  ( 18.359 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 365  Total Elapsed Time: 66272.304 seconds  ( 18.409 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 366  Total Elapsed Time: 66453.896 seconds  ( 18.459 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 367  Total Elapsed Time: 66635.677 seconds  ( 18.510 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 368  Total Elapsed Time: 66817.208 seconds  ( 18.560 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 369  Total Elapsed Time: 66998.949 seconds  ( 18.611 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 370  Total Elapsed Time: 67180.421 seconds  ( 18.661 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 371  Total Elapsed Time: 67362.175 seconds  ( 18.712 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 372  Total Elapsed Time: 67543.934 seconds  ( 18.762 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 373  Total Elapsed Time: 67725.532 seconds  ( 18.813 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 374  Total Elapsed Time: 67907.272 seconds  ( 18.863 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 375  Total Elapsed Time: 68088.860 seconds  ( 18.914 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 376  Total Elapsed Time: 68270.353 seconds  ( 18.964 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 377  Total Elapsed Time: 68451.683 seconds  ( 19.014 hours )
+Running VT3: Passed  Test Speed:  5.82 * 10^09  bits / sec
+
+Iteration: 378  Total Elapsed Time: 68632.945 seconds  ( 19.065 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 379  Total Elapsed Time: 68814.101 seconds  ( 19.115 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 380  Total Elapsed Time: 68995.648 seconds  ( 19.165 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 381  Total Elapsed Time: 69177.133 seconds  ( 19.216 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 382  Total Elapsed Time: 69358.888 seconds  ( 19.266 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 383  Total Elapsed Time: 69540.220 seconds  ( 19.317 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 384  Total Elapsed Time: 69721.867 seconds  ( 19.367 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 385  Total Elapsed Time: 69903.326 seconds  ( 19.418 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 386  Total Elapsed Time: 70084.919 seconds  ( 19.468 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 387  Total Elapsed Time: 70266.546 seconds  ( 19.518 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 388  Total Elapsed Time: 70447.803 seconds  ( 19.569 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 389  Total Elapsed Time: 70629.105 seconds  ( 19.619 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 390  Total Elapsed Time: 70810.622 seconds  ( 19.670 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 391  Total Elapsed Time: 70991.991 seconds  ( 19.720 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 392  Total Elapsed Time: 71173.700 seconds  ( 19.770 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 393  Total Elapsed Time: 71355.497 seconds  ( 19.821 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 394  Total Elapsed Time: 71537.177 seconds  ( 19.871 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 395  Total Elapsed Time: 71719.074 seconds  ( 19.922 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 396  Total Elapsed Time: 71900.723 seconds  ( 19.972 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 397  Total Elapsed Time: 72082.359 seconds  ( 20.023 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 398  Total Elapsed Time: 72263.932 seconds  ( 20.073 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 399  Total Elapsed Time: 72445.663 seconds  ( 20.124 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 400  Total Elapsed Time: 72626.844 seconds  ( 20.174 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 401  Total Elapsed Time: 72808.330 seconds  ( 20.225 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 402  Total Elapsed Time: 72989.687 seconds  ( 20.275 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 403  Total Elapsed Time: 73171.582 seconds  ( 20.325 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 404  Total Elapsed Time: 73353.174 seconds  ( 20.376 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 405  Total Elapsed Time: 73534.590 seconds  ( 20.426 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 406  Total Elapsed Time: 73716.310 seconds  ( 20.477 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 407  Total Elapsed Time: 73897.611 seconds  ( 20.527 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 408  Total Elapsed Time: 74079.140 seconds  ( 20.578 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 409  Total Elapsed Time: 74260.657 seconds  ( 20.628 hours )
+Running VT3: Passed  Test Speed:  5.8 * 10^09  bits / sec
+
+Iteration: 410  Total Elapsed Time: 74442.091 seconds  ( 20.678 hours )
+Running VT3: Passed  Test Speed:  5.81 * 10^09  bits / sec
+
+Iteration: 411  Total Elapsed Time: 74623.841 seconds  ( 20.729 hours )
+Running VT3: Passed  Test Speed:  5.79 * 10^09  bits / sec
+
+Iteration: 412  Total Elapsed Time: 74805.571 seconds  ( 20.779 hours )
+Running VT3: Passed  Test Speed:  5.81

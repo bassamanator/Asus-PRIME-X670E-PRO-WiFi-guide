@@ -1,0 +1,11 @@
+[2026-12-10 23:00:43] Tests: VT3 | until stopped | 180 s per test | all cores and threads at once (no cycling) | master log only
+[2026-12-10 23:00:43] Units to test (logical CPUs): [all]  | loops: 0 (0 = forever)
+[2026-12-10 23:00:43] === Pass 1 ===
+[2026-12-10 23:00:43] CPUs all: starting
+[2026-12-10 23:01:13] CPUs all: verified, busy CPUs: 0 1 2 3 4 5 6 7 8 9 10 11
+    applied: 2   Memory:             17.1 GiB  ( 1.43 GiB per thread )
+    applied: 4/5 Time Limit:         180 seconds per test / Run Forever
+[2026-12-11 19:04:47] Interrupted, stopping.
+[2026-12-11 19:04:50] CPUs all: stopped manually after 393 passed test runs, no errors reported
+[2026-12-11 19:04:50] y-cruncher log not saved (manual stop)
+[2026-12-11 19:04:50] Total runtime: 20hr4min (72247 s)
